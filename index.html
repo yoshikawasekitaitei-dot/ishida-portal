@@ -8,7 +8,1372 @@
   石苔亭いしだ 社内ポータル ― LINE WORKS ミニアプリ（WOFF）用の画面
   ★ 下の2か所は設定済みです（いしだポータル用）
   ★ 動作の見本は、このページのURLの最後に ?demo=1 を付けると見られます
+--><!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>いしだポータル</title>
+<!--
+  石苔亭いしだ 社内ポータル ― LINE WORKS ミニアプリ（WOFF）用の画面
+  ★ 下の2か所は設定済みです（いしだポータル用）
+  ★ 動作の見本は、このページのURLの最後に ?demo=1 を付けると見られます
 -->
+<script>
+  const WOFF_ID = 'MdmezjQj_zPkFWWfJzo3kQ';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbw8bnT8RxeqLDa7O65YOGtFmbbEBnwZS3VZ7i61FzH6V9NSCFGABl4FIK3qtJBFPiIK/exec';
+</script>
+<script src="https://static.worksmobile.net/static/wm/woff/edge/3.6.2/sdk.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f2f4f1; --surface:#fff; --surface2:#e9ede7; --line:#d5dbd2;
+  --fg:#1f2620; --muted:#5d6960; --accent:#3d6b45; --accent-soft:#e1ebdf; --on-accent:#fff;
+  --gold:#94701f; --gold-soft:#f3ead8; --crit:#b23b3b; --crit-soft:#f6e1e0; --info:#3a6593; --info-soft:#e2eaf3;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#161b17; --surface:#1f2620; --surface2:#283029; --line:#35413a;
+  --fg:#e6ebe5; --muted:#9ba79e; --accent:#8cbf93; --accent-soft:#2a3a2d; --on-accent:#14201a;
+  --gold:#d6ad5e; --gold-soft:#3a3222; --crit:#e07a7a; --crit-soft:#402626; --info:#8db3dd; --info-soft:#24303d; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+header small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted)}
+h1{font-family:var(--display);font-size:22px;margin:0;line-height:1.4}
+.sub{color:var(--muted);font-size:12px;margin:2px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+h2{font-size:15px;margin:0}
+.scope{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.scope.me{background:var(--accent-soft);color:var(--accent)}
+.scope.admin{background:var(--crit-soft);color:var(--crit)}
+.eyebrow{font-size:12px;color:var(--muted)}
+.big{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--surface2);border-radius:999px;padding:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip b{font-size:15px}
+.cheer{margin-top:12px;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:14px;overflow-x:auto;padding-bottom:2px}
+.bar{flex:1 0 22px;max-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:10px;color:var(--muted)}
+.bar i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+.bar i.z{background:var(--line)}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.r{text-align:right}
+.tbl{overflow-x:auto}
+.state{text-align:center;padding:40px 18px}
+.state p{margin:8px 0 0;color:var(--muted)}
+.foot{font-size:11px;color:var(--muted);text-align:center}
+/* 下のメニュー */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabbar[hidden]{display:none}
+.tabbar button{flex:1;min-width:0;max-width:240px;font:inherit;font-size:10px;letter-spacing:-.05em;white-space:nowrap;font-weight:700;background:none;border:0;color:var(--muted);padding:9px 0 10px;display:grid;justify-items:center;gap:2px;position:relative;cursor:pointer}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+.tabbar svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--crit);color:#fff;border-radius:999px;font-size:10px;min-width:17px;height:17px;line-height:17px;padding:0 4px}
+/* お知らせ */
+.btn{font:inherit;font-weight:700;padding:9px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:var(--surface2);color:var(--fg)}
+.btn.danger{background:var(--crit-soft);color:var(--crit)}
+.btn:disabled{opacity:.5}
+.nlist{display:grid}
+.nitem{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.nitem:last-child{border-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:8px}
+.dot.read{background:transparent}
+.ntitle{font-weight:700;display:block;overflow-wrap:anywhere}
+.nmeta{font-size:12px;color:var(--muted)}
+.nitem .nmeta{display:block}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--surface2);color:var(--muted);margin-right:4px}
+.tag.must{background:var(--crit-soft);color:var(--crit)}
+.nbody{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+.atts{display:grid;gap:8px;margin-top:14px}
+.atimg{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
+.atimg img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.atfile{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;min-width:0}
+.atfile b{font-size:12px;color:var(--on-accent);background:var(--accent);border-radius:6px;padding:2px 6px;flex:none}
+.atfile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atsel{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.atsel span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atsel button{all:unset;cursor:pointer;color:var(--crit);font-weight:700;padding:2px 6px}
+.back{all:unset;cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+.readbar{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:8px 0}
+.readbar i{display:block;height:100%;background:var(--accent)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.names span{font-size:12px;background:var(--surface2);border-radius:999px;padding:2px 10px}
+.names.un span{background:var(--gold-soft);color:var(--gold)}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;width:100%;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.form textarea{min-height:160px;resize:vertical}
+.form .chk{display:flex;align-items:center;gap:8px;font-weight:500}
+.form .chk input{width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;z-index:9;max-width:90%}
+.toast[hidden]{display:none}
+/* 修繕箇所 */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.rsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:11px;color:var(--muted)}
+.warnbox{background:var(--crit-soft);color:var(--crit);border-radius:10px;padding:10px 14px;font-size:14px}
+.lockbox{background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.fchip{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.rphoto{margin-top:12px}
+.rphoto img{display:block;max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--line)}
+.seg4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.form .rst{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:10px 6px;font-weight:700;color:var(--c);cursor:pointer}
+.form .rst input{width:auto;accent-color:var(--c)}
+.form .rst:has(input:checked){border-color:var(--c);background:var(--surface2)}
+.rlog{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rlog li{display:grid;gap:1px;font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+/* 申請 */
+.req{font-size:10px;font-weight:700;color:var(--crit);background:var(--crit-soft);border-radius:4px;padding:0 5px;margin-left:4px}
+.hint{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.lab2{font-size:13px;font-weight:700}
+.lrow{display:grid;grid-template-columns:18px minmax(0,1fr) 96px;gap:6px;align-items:center}
+.paperwrap{background:#fff;border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.pdfrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.pdfrow b{display:block;font-size:13px;overflow-wrap:anywhere}.pdfrow .nmeta{display:block}
+.pdf-ic{font-size:10px;font-weight:700;color:var(--crit);border:1.5px solid var(--crit);border-radius:4px;padding:2px 4px}
+@media (max-width:520px){.pdfrow{grid-template-columns:auto minmax(0,1fr)}.pdfrow .btn{grid-column:1/-1}}
+/* ホーム */
+.goalgrid{display:grid;gap:14px;margin-top:4px}
+.gstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gstats .stat{background:var(--surface2);border:0;text-align:left;padding:10px 12px}
+.gstats .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.gstats .stat span{font-size:11px;color:var(--muted)}
+.gbar{position:relative;height:10px;border-radius:999px;background:var(--surface2);margin:14px 0 6px}
+.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--accent)}
+.gbar b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--gold);border-radius:2px}
+.hword{display:flex;gap:12px;align-items:flex-start;border-left:4px solid var(--gold)}
+.wmark{flex:0 0 36px;height:36px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.wtext{font-family:var(--display);font-size:17px;line-height:1.7;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.hgrid{display:grid;gap:14px}
+.hev{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}.hev li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px;font-size:14px}
+.lnk{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--accent);cursor:pointer;padding:0}
+.brand,.who,.tabbar .pc-only{display:none}
+/* パソコンなど広い画面：左にメニュー */
+@media (min-width:900px){
+  body{padding-left:232px}
+  main{max-width:980px;padding:32px 32px 48px}
+  .tabbar{top:0;bottom:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding:24px 14px;gap:4px;overflow-y:auto}
+  .tabbar .brand{display:block;margin:0 8px 22px}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted)}.brand b{font-family:var(--display);font-size:20px;line-height:1.35}
+  .tabbar button,.tabbar .pc-only{display:flex;flex:0 0 auto;max-width:none;align-items:center;gap:12px;font-size:15px;letter-spacing:0;padding:11px 12px;border-radius:10px;text-align:left;color:var(--fg);font-weight:500}
+  .tabbar button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .tabbar button:hover{background:var(--surface2)}
+  .tabbar svg{width:20px;height:20px;flex:0 0 20px}
+  .tabbar .badge{position:static;margin-left:auto;order:3}
+  .tabbar .who{display:grid;margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line)}.who b{font-size:14px}.who span{font-size:12px;color:var(--muted)}
+  .goalgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+  .hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:26px}.big{font-size:52px}
+}
+.wdoc{overflow-wrap:anywhere;line-height:1.75}
+.wtitle{font-size:21px;margin:8px 0 12px;line-height:1.4}
+.wdoc h1{font-size:20px;margin:18px 0 8px}.wdoc h2{font-size:18px;margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.wdoc h3{font-size:16px;margin:16px 0 6px}.wdoc h4,.wdoc h5{font-size:15px;margin:14px 0 4px}
+.wdoc p{margin:0 0 8px}.wdoc .wsp{height:4px;margin:0}
+.wdoc ul,.wdoc ol{margin:0 0 10px;padding-left:1.4em}.wdoc li{margin:2px 0}
+.wdoc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:8px 0}
+.wdoc a{color:var(--info)}.wdoc hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.wtbl{overflow-x:auto;margin:8px 0 12px}.wdoc table{border-collapse:collapse;font-size:13px;min-width:100%}
+.wdoc th,.wdoc td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.wdoc th{background:var(--bg)}
+.wnote{color:var(--muted);font-size:12px}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cwd{font-size:11px;color:var(--muted);padding:2px 0 4px}
+.cday{font:inherit;background:none;border:0;border-radius:8px;padding:5px 0 3px;display:grid;justify-items:center;gap:0;cursor:pointer;color:var(--ink,inherit);min-width:0}
+.cday b{font-size:14px;font-weight:600;width:28px;height:28px;line-height:28px;border-radius:50%}
+.cday i{font-style:normal;font-size:12px;line-height:10px;height:10px;color:var(--accent);letter-spacing:-1px}
+.cday.today b{background:var(--accent);color:#fff}
+.cday.sel{background:var(--bg);outline:2px solid var(--accent)}
+.sun,.sunt{color:var(--crit)}.sat,.satt{color:var(--info)}
+.cday.today.sun b,.cday.today.sat b{color:#fff}
+.cev{border-bottom:1px solid var(--line)}.cev:last-child{border-bottom:0}.cev>.nitem{border-bottom:0;width:100%}
+.cmore{padding:0 0 12px 22px}
+.cdesc{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere;margin:6px 0 0}
+.cdesc a{color:var(--info)}
+.perm{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0;display:grid;gap:8px}.perm legend{font-size:13px;font-weight:700;padding:0 4px}
+.sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin-top:10px;background:var(--surface2)}.sbar i{display:block}
+.slegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--muted)}.slegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.msearch{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.msearch input,.msearch select{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);min-width:0}
+.mgrid{display:grid;gap:12px}.mcard{padding:16px}
+.mtop{display:flex;gap:12px;align-items:center}.av{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.mname{display:block;font-size:16px}.mshift{margin-top:12px;font-size:13px}
+.pcells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.pcell{display:grid;justify-items:center;background:var(--surface2);border:1px solid transparent;border-radius:6px;padding:4px 2px;font-size:12px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.pcell small{font-size:9.5px;font-weight:500;color:var(--muted)}.pcell.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.pcell.off{opacity:.55}
+.hcnt{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}.hcnt div{background:var(--surface2);border-radius:10px;padding:10px 12px}.hcnt b{display:block;font-size:20px}.hcnt span{font-size:12px;color:var(--muted)}
+.rk{display:grid;gap:8px;margin-top:12px}.rk div{border-left:3px solid var(--gold);padding:4px 10px}.rk b{display:block}.rk span{font-size:12px;color:var(--muted)}
+@media (min-width:640px){.msearch{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mtl{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin-top:8px}
+.mtl span{display:grid;gap:1px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px}
+.mtl small{color:var(--muted);font-size:11px}
+@media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:absolute;left:0;top:0;width:100%;border:0}.tabbar{display:none}}
+</style>
+</head>
+<body>
+<main id="app"><div class="card state"><b>読み込み中…</b><p>LINE WORKS で本人を確認しています</p></div></main>
+<nav class="tabbar" id="tabbar" hidden></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $app = document.getElementById('app');
+const yen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function header(d){
+  return `<header><small>SEKITEI ISHIDA</small><h1>${d.month}月の夕食時 飲料売上</h1>
+    <p class="sub">${esc(d.fileName)}より・${d.lastDay}日分まで・${esc(d.updatedAt)} 更新</p></header>`;
+}
+function barsHtml(arr, max){
+  return `<div class="bars">${arr.map((v,i)=>`<div class="bar"><i class="${v?'':'z'}" style="height:${max?Math.max(v/max*80,2):2}px"></i>${i+1}</div>`).join('')}</div>`;
+}
+function cheer(me, d){
+  if (!me.sum) return (me.bsum || me.esum) ? `${[me.bsum?'別注 '+yen(me.bsum):'',me.esum?'エステ '+yen(me.esum):''].filter(Boolean).join('・')} のご案内、ありがとうございます。` : '今月の記録はこれからです。記録が入るとここに表示されます。';
+  if (me.rank === 1) return '接客部でいちばんです。お客様への一言が届いています。';
+  const days = me.daily.map((v,i)=>[v,i]).filter(x=>x[0]>0);
+  const last = days[days.length-1];
+  if (days.length > 1 && last[0] === Math.max(...days.map(x=>x[0]))) return '直近の日がいちばん伸びています。この調子です。';
+  return `接客部の飲料売上の ${Math.round(me.share*100)}% をあなたが支えています。`;
+}
+function meCard(me, d){
+  if (!me) return '';
+  if (me.notFound) return `<div class="card"><h2>${esc(me.name)}さん</h2><p class="note">売上表に「${esc(me.name)}」というシートが見つかりません。支配人に確認してください。</p></div>`;
+  return `<div class="card"><div class="card-h"><h2>${esc(me.name)}さんの今月</h2><span class="scope me">あなただけに表示</span></div>
+    <div class="eyebrow">夕食時の飲料売上</div><div class="big">${me.sum ? yen(me.sum) : '—'}</div>
+    <div class="chips">
+      ${me.rank ? `<span class="chip">接客部 <b>${me.rank}位</b> / ${d.ranked}名</span>` : ''}
+      ${me.rank ? `<span class="chip">${me.gapToAbove != null ? `1つ上まで <b>${yen(me.gapToAbove)}</b>` : '<b>トップ</b>'}</span>` : ''}
+      ${me.bsum ? `<span class="chip">別注 <b>${yen(me.bsum)}</b></span>` : ''}
+      ${me.esum ? `<span class="chip">エステ <b>${yen(me.esum)}</b></span>` : ''}
+    </div>
+    <div class="cheer">${cheer(me, d)}</div>
+    ${barsHtml(me.daily, Math.max(...me.daily, 1))}
+    <p class="note">他のスタッフの名前と金額は表示されません。</p></div>`;
+}
+function teamCard(d){
+  const t = d.team;
+  return `<div class="card"><div class="card-h"><h2>接客部 全体</h2><span class="scope">全員に表示</span></div>
+    <div class="eyebrow">飲料＋別注＋エステ</div><div class="big" style="font-size:30px">${yen(t.drinkTotal + t.betsuTotal + (t.esteTotal||0))}</div>
+    <div class="chips"><span class="chip">飲料 <b>${yen(t.drinkTotal)}</b></span><span class="chip">別注 <b>${yen(t.betsuTotal)}</b></span><span class="chip">エステ <b>${yen(t.esteTotal||0)}</b></span></div>
+    ${barsHtml(t.drinkDaily, Math.max(...t.drinkDaily, 1))}<p class="note">棒は日ごとの飲料売上の合計です。</p></div>`;
+}
+function rankCard(d){
+  if (!d.ranking) return '';
+  const mx = Math.max(...d.ranking.map(r=>r.sum), 1);
+  return `<div class="card"><div class="card-h"><h2>担当別ランキング（飲料）</h2><span class="scope admin">管理者だけに表示</span></div>
+    <div class="tbl"><table><thead><tr><th>順位</th><th>担当</th><th class="r">飲料</th><th class="r">別注</th><th class="r">エステ</th><th class="r">構成比</th></tr></thead><tbody>
+    ${d.ranking.map(r=>`<tr><td><b>${r.rank ? r.rank+'位' : '—'}</b></td><td><b>${esc(r.name)}</b></td><td class="r">${r.sum ? yen(r.sum) : '記録なし'}</td><td class="r">${r.bsum ? yen(r.bsum) : '—'}</td><td class="r">${r.esum ? yen(r.esum) : '—'}</td><td class="r">${d.team.drinkTotal ? (r.sum/d.team.drinkTotal*100).toFixed(1)+'%' : '—'}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+/* ---------- 今月の数字 ---------- */
+function salesView(d){
+  if (!d) return `<div class="card state"><b>読み込み中…</b></div>`;
+  if (d.status === 'UNREGISTERED') {
+    return `<div class="card state"><b>数字はまだ表示されません</b><p>${esc(d.displayName || '')}さんの売上表のシートが、まだ登録されていません。接客部の方は、支配人に登録を依頼してください。お知らせはこのまま使えます。</p></div>`;
+  }
+  if (d.status !== 'OK') return errorCard(d.message || '読み込みに失敗しました。');
+  return header(d) + (d.role === 'admin' ? rankCard(d) + meCard(d.me, d) : meCard(d.me, d)) + teamCard(d) +
+    `<p class="foot">数字は約5分ごとに売上表から読み直しています。</p>`;
+}
+function errorCard(msg){
+  return `<div class="card state"><b>表示できませんでした</b><p>${esc(msg)}</p><p><button class="btn" data-act="reload">もう一度読み込む</button></p></div>`;
+}
+function showError(msg){ $app.innerHTML = errorCard(msg); }
+
+/* ---------- お知らせ ---------- */
+const S = { tab: 'home', sales: null, nb: null, rp: null, ap: null, open: null, compose: false, busy: false, att: [] };
+/* 添付：本文の最後に [[添付:ファイルID:種類:名前]] の行として入れ、表示のときに取り出す */
+const ATT_MAX = 5, ATT_MB = 10;
+const EXT_MIME = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain' };
+const ATT_RE = /^\[\[添付:([\w-]+):(img|file):(.*)\]\]$/;
+function splitBody(body){
+  const lines = String(body || '').split('\n'), atts = [], keep = [];
+  lines.forEach(l => { const m = l.trim().match(ATT_RE); if (m) atts.push({ id: m[1], kind: m[2], name: m[3] }); else keep.push(l); });
+  return { text: keep.join('\n').replace(/\s+$/, ''), atts: atts };
+}
+const extOf = n => ((String(n).match(/\.([a-z0-9]+)$/i) || [])[1] || 'FILE').toUpperCase().slice(0, 4);
+function attView(atts){
+  if (!atts.length) return '';
+  return `<div class="atts">${atts.map(a => { const u = 'https://drive.google.com/file/d/' + encodeURIComponent(a.id) + '/view';
+    return a.kind === 'img'
+      ? `<a class="atimg" href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(a.id)}&sz=w1600" alt="${esc(a.name)}"></a>`
+      : `<a class="atfile" href="${u}" target="_blank" rel="noopener"><b>${esc(extOf(a.name))}</b><span>${esc(a.name)}</span></a>`; }).join('')}</div>`;
+}
+function attSelView(){
+  return S.att.map((a, i) => `<div class="atsel"><span>${a.kind === 'img' ? '🖼' : '📎'} ${esc(a.name)}（${Math.max(1, Math.round(a.size / 1024))}KB）</span><button type="button" data-attx="${i}" aria-label="外す">外す</button></div>`).join('');
+}
+function readAsDataURL(file){
+  return new Promise((ok, ng) => { const fr = new FileReader(); fr.onerror = () => ng(new Error(file.name + ' を読み込めませんでした')); fr.onload = () => ok(fr.result); fr.readAsDataURL(file); });
+}
+const unreadCount = () => S.nb && S.nb.notices ? S.nb.notices.filter(n => !n.read).length : 0;
+const isAdmin = () => !!((S.nb && S.nb.role === 'admin') || (S.sales && S.sales.role === 'admin'));
+
+function noticeList(){
+  const nb = S.nb;
+  if (!nb) return `<div class="card state"><b>読み込み中…</b></div>`;
+  if (nb.status !== 'OK') return errorCard(nb.message || 'お知らせを読み込めませんでした。');
+  const list = nb.notices;
+  const must = list.filter(n => n.must && !n.read).length;
+  return `<header><small>SEKITEI ISHIDA</small><h1>お知らせ</h1>
+    <p class="sub">${list.length ? `未確認 ${unreadCount()}件${must ? `（うち必読 ${must}件）` : ''}` : ''}</p></header>
+    ${isAdmin() ? `<div><button class="btn" data-act="compose">＋ お知らせを書く</button></div>` : ''}
+    <div class="card">${list.length ? `<div class="nlist">${list.map(n => `
+      <button class="nitem" data-open="${esc(n.id)}"><span class="dot ${n.read ? 'read' : ''}"></span>
+        <span style="min-width:0"><span>${n.must ? '<span class="tag must">必読</span>' : ''}<span class="tag">${esc(n.cat)}</span></span>
+        <span class="ntitle">${esc(n.title)}</span>
+        <span class="nmeta">${esc(n.by)}・${esc(n.date)}${isAdmin() ? `・既読 ${n.readCount}/${n.total}` : ''}</span></span></button>`).join('')}</div>`
+      : `<p class="note" style="margin:0">お知らせはまだありません。</p>`}</div>`;
+}
+function noticeDetail(n){
+  const pct = n.total ? Math.min(100, Math.round(n.readCount / n.total * 100)) : 0;
+  return `<button class="back" data-act="back">← お知らせ一覧</button>
+    <div class="card"><div>${n.must ? '<span class="tag must">必読</span>' : ''}<span class="tag">${esc(n.cat)}</span></div>
+      <h2 style="font-size:18px;margin-top:6px;overflow-wrap:anywhere">${esc(n.title)}</h2>
+      <div class="nmeta">${esc(n.by)}・${esc(n.date)}</div>
+      ${(sb => `<p class="nbody">${linkify(sb.text)}</p>${attView(sb.atts)}`)(splitBody(n.body))}</div>
+    ${isAdmin() && n.readers ? `<div class="card"><div class="card-h"><h2>既読の状況</h2><span class="scope admin">管理者だけに表示</span></div>
+      <div class="eyebrow">${n.readCount} / ${n.total}名が確認（${pct}%）</div><div class="readbar"><i style="width:${pct}%"></i></div>
+      ${n.unread.length ? `<div class="eyebrow" style="margin-top:10px">まだの人（${n.unread.length}名）</div><div class="names un">${n.unread.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : '<p class="note">全員が確認しました。</p>'}
+      ${n.readers.length ? `<div class="eyebrow" style="margin-top:12px">確認した人</div><div class="names">${n.readers.map(x => `<span>${esc(x.name)}　${esc(x.at)}</span>`).join('')}</div>` : ''}
+      <p class="note">人数は、一度でもこのミニアプリを開いた人で数えています。</p>
+      <div class="row" style="margin-top:12px"><button class="btn danger" data-act="delete">このお知らせを消す</button></div></div>` : ''}`;
+}
+function composeView(){
+  const cats = (S.nb && S.nb.cats) || ['全体', '業務', '人事', '行事'];
+  return `<button class="back" data-act="back">← お知らせ一覧</button>
+    <div class="card"><h2 style="margin-bottom:12px">お知らせを書く</h2>
+    <form class="form" id="nform">
+      <label>区分<select name="cat">${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
+      <label>件名<input name="title" maxlength="80" required></label>
+      <label>本文<textarea name="body" maxlength="4000"></textarea></label>
+      <label>添付（写真・Word・Excel・PDFなど、${ATT_MAX}つまで、1つ${ATT_MB}MBまで）<input type="file" id="nfiles" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"></label>
+      <div id="nattsel" style="display:grid;gap:4px">${attSelView()}</div>
+      <p class="note" style="margin:0">写真は自動で小さくしてから送ります。お客様の個人情報が載った書類は添付しないでください。</p>
+      <label class="chk"><input type="checkbox" name="must"> 必読にする（一覧で赤く表示）</label>
+      <div class="row"><button class="btn" type="submit">投稿する</button><button class="btn ghost" type="button" data-act="back">やめる</button></div>
+    </form></div>`;
+}
+
+
+/* ---------- 修繕箇所 ---------- */
+const RCOL = { '未対応': 'var(--crit)', '対応中': 'var(--gold)', '業者依頼中': 'var(--info)', '完了': 'var(--accent)' };
+const R = { filter: 'open', open: null, add: false, photo: null, photos: {} };
+const rPill = st => `<span class="pill" style="color:${RCOL[st] || 'var(--muted)'}"><i></i>${esc(st)}</span>`;
+const md = s => s ? s.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/') : '';
+
+function repairList(){
+  const rp = S.rp;
+  if (!rp) return `<div class="card state"><b>読み込み中…</b></div>`;
+  if (rp.status !== 'OK') return errorCard(rp.message || '修繕箇所を読み込めませんでした。');
+  const all = rp.repairs, open = all.filter(r => r.st !== '完了');
+  const cnt = st => all.filter(r => r.st === st).length;
+  let list = R.filter === 'open' ? open : R.filter === 'all' ? all : all.filter(r => r.st === R.filter);
+  list = list.slice().sort((a, b) => (b.overdue - a.overdue) || 0);
+  const od = open.filter(r => r.overdue).length;
+  const chip = (k, l, n) => `<button class="fchip" data-rf="${k}" aria-pressed="${R.filter === k}">${l}${n != null ? ` ${n}` : ''}</button>`;
+  return `<header><small>SEKITEI ISHIDA</small><h1>修繕箇所</h1><p class="sub">壊れているところを見つけたら、写真をつけて登録してください。</p></header>
+    <div><button class="btn" data-act="radd">＋ 修繕箇所を登録する</button></div>
+    <div class="rsum">${['未対応', '対応中', '業者依頼中', '完了'].map(st => `<div class="stat"><b style="color:${RCOL[st]}">${cnt(st)}件</b><span>${st}</span></div>`).join('')}</div>
+    ${od ? `<div class="warnbox">完了予定日を過ぎているものが <b>${od}件</b> あります。</div>` : ''}
+    <div class="fchips">${chip('open', '未完了', open.length)}${['未対応', '対応中', '業者依頼中', '完了'].map(st => chip(st, st, cnt(st))).join('')}${chip('all', 'すべて')}</div>
+    <div class="card">${list.length ? `<div class="nlist">${list.map(r => `
+      <button class="nitem" data-ropen="${esc(r.id)}"><span class="dot read"></span><span style="min-width:0">
+        <span><span class="tag">${esc(r.place)}</span>${r.overdue ? '<span class="tag must">期限切れ</span>' : ''}${r.hasPhoto ? '<span class="tag">写真</span>' : ''}</span>
+        <span class="ntitle">${esc(r.detail || r.place)}</span>
+        <span class="nmeta">${esc(r.what.slice(0, 40))}${r.what.length > 40 ? '…' : ''}</span>
+        <span class="nmeta">${esc(r.found)} 発見・${esc(r.by)}${r.due && r.st !== '完了' ? `・完了予定 ${md(r.due)}` : ''}</span>
+        <span style="display:block;margin-top:4px">${rPill(r.st)}</span></span></button>`).join('')}</div>`
+      : `<p class="note" style="margin:0">${R.filter === 'open' ? '未完了の修繕箇所はありません。' : '該当するものはありません。'}</p>`}</div>`;
+}
+
+function repairDetail(r){
+  const can = S.rp.canManage;
+  const ph = R.photos[r.id];
+  return `<button class="back" data-act="rback">← 修繕箇所一覧</button>
+    <div class="card"><div><span class="tag">${esc(r.place)}</span>${r.overdue ? '<span class="tag must">期限切れ</span>' : ''}</div>
+      <h2 style="font-size:18px;margin-top:6px;overflow-wrap:anywhere">${esc(r.detail || r.place)}</h2>
+      <div class="nmeta">${esc(r.found)} 発見・登録 ${esc(r.by)}</div>
+      <p class="nbody">${esc(r.what)}</p>
+      ${r.hasPhoto ? `<div class="rphoto">${ph ? `<img src="${ph}" alt="修繕箇所の写真">` : '<span class="note">写真を読み込み中…</span>'}</div>` : ''}
+      <div class="row" style="margin-top:12px">${rPill(r.st)}${r.vendor ? `<span class="nmeta">業者：${esc(r.vendor)}</span>` : ''}
+        ${r.due ? `<span class="nmeta">完了予定 ${md(r.due)}</span>` : ''}${r.done ? `<span class="nmeta">完了 ${esc(r.done)}</span>` : ''}</div></div>
+    <div class="card"><h2 style="margin-bottom:10px">状態</h2>
+      ${can ? `<form class="form" id="rsform">
+        <div class="seg4">${['未対応', '対応中', '業者依頼中', '完了'].map(st => `<label class="rst" style="--c:${RCOL[st]}"><input type="radio" name="st" value="${st}" ${r.st === st ? 'checked' : ''}>${st}</label>`).join('')}</div>
+        <label>業者名（業者依頼中のとき）<input name="vendor" value="${esc(r.vendor)}" maxlength="60"></label>
+        <label>メモ（任意）<input name="memo" maxlength="200" placeholder="例：部品の取り寄せ待ち"></label>
+        <div class="row"><button class="btn" type="submit">状態を保存</button></div></form>
+        <form class="form" id="rdform" style="margin-top:16px"><label>完了予定日<input type="date" name="due" value="${esc(r.due)}"></label>
+        <div class="row"><button class="btn ghost" type="submit">完了予定日を保存</button></div></form>`
+      : `<div class="lockbox">状態と完了予定日を変えられるのは、部課長以上の方です。直ってほしい箇所に気づいたら、登録するか上長に声をかけてください。</div>`}
+    </div>
+    <div class="card"><h2 style="margin-bottom:8px">これまでの記録</h2>
+      <ol class="rlog">${r.log.slice().reverse().map(l => `<li><span class="nmeta">${esc(l[0])}・${esc(l[1])}</span><span>${esc(l[2])}</span></li>`).join('')}</ol></div>`;
+}
+
+function repairAdd(){
+  const places = (S.rp && S.rp.places) || [];
+  const now = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  return `<button class="back" data-act="rback">← 修繕箇所一覧</button>
+    <div class="card"><h2 style="margin-bottom:12px">修繕箇所を登録する</h2>
+    <form class="form" id="rform">
+      <label>見つけた日時<input type="datetime-local" name="found" value="${now}"></label>
+      <label>場所<select name="place" required><option value="">選んでください</option>${places.map(p => `<option>${esc(p)}</option>`).join('')}</select></label>
+      <label>詳しい場所<input name="detail" maxlength="100" placeholder="例：101号室の洗面台"></label>
+      <label>どんな状態か<textarea name="what" maxlength="1000" style="min-height:110px" placeholder="例：蛇口から水がポタポタ落ちる"></textarea></label>
+      <label>写真（任意）<input type="file" name="photo" accept="image/*" id="rphoto"></label>
+      <div id="rprev">${R.photo ? `<div class="rphoto"><img src="${R.photo}" alt="選んだ写真"></div>` : ''}</div>
+      <div class="row"><button class="btn" type="submit">登録する</button><button class="btn ghost" type="button" data-act="rback">やめる</button></div>
+      <p class="note" style="margin:0">登録すると、状態は「未対応」から始まります。</p>
+    </form></div>`;
+}
+
+/* 写真を長い辺1200pxに縮めてから送る（通信量を減らす） */
+function shrink(file, max){
+  return new Promise((ok, ng) => {
+    const fr = new FileReader();
+    fr.onerror = () => ng(new Error('写真を読み込めませんでした'));
+    fr.onload = () => { const img = new Image(); img.onerror = () => ng(new Error('この写真の形式は使えません'));
+      img.onload = () => { const k = Math.min(1, (max || 1200) / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.8)); };
+      img.src = fr.result; };
+    fr.readAsDataURL(file);
+  });
+}
+async function loadPhoto(r){
+  if (!r.hasPhoto || R.photos[r.id]) return;
+  try { const j = await call('repairPhoto', { id: r.id }, 'raw'); if (j && j.photo) { R.photos[r.id] = j.photo; if (R.open === r.id) draw(); } } catch (e) {}
+}
+
+
+/* ---------- 申請・承認 ---------- */
+const FORMS = [
+  { k: 'ringi', t: '稟議書', g: '申請', d: '契約・掲載・導入など、費用や会社の判断が必要な案件', fields: [
+    ['subject', '件名', 'text', null, true, '例：「善光寺御開帳」パンフレットへの掲載について'],
+    ['vendor', '取引先', 'text'], ['account', '経理科目', 'select', ['広告宣伝費', '業務委託費', '支払手数料', '修繕費', '消耗品費', '研修費', 'その他']],
+    ['pay', '支払方法', 'select', ['事前振込', '請求書払い', '口座引落', 'クレジットカード', '現金']],
+    ['amount', '金額（総額・円）', 'money', null, true], ['monthly', '月額（円）', 'money', null, false, '毎月かかる費用がある場合'],
+    ['orderDate', '発注予定日', 'date'], ['payDate', '支払予定日', 'date'],
+    ['purpose', '概要・導入目的', 'textarea', null, true, '何を、なぜ行うのか'], ['cost', '費用詳細', 'textarea', null, false, '内訳、手数料など'],
+    ['effect', '期待する効果', 'textarea', null, false, '売上、認知、業務の負担軽減など']] },
+  { k: 'buy', t: '物品購入報告書', g: '申請', d: '備品・設備・消耗品を買うとき（購入前に申請し、購入・納品後に日付を記入）', fields: [
+    ['subject', '購入品名', 'text', null, true, '例：ロビー用加湿器'], ['amount', '金額（総額・円）', 'money', null, false, '内訳を入れると自動で合計します'],
+    ['account', '経理科目', 'select', ['消耗品費', '備品費', '修繕費', '広告宣伝費', 'その他']], ['lines', '内訳（4件まで）', 'lines'],
+    ['purpose', '購入目的', 'textarea', null, true, '今の困りごと、使う場面'], ['reason', '商品選定理由', 'textarea', null, false, '選んだ理由、比較した候補'],
+    ['effect', '期待する効果', 'textarea'], ['orderDate', '購入予定日', 'date'], ['orderWhy', '購入予定日の事由', 'text', null, false, '急ぎの理由など']] },
+  { k: 'trip', t: '出張届 兼 仮払申請書', g: '申請', d: '出張の前に届け出て仮払いを申請。帰ったら同じ書類で出張報告を出す', fields: [
+    ['from', '出発日', 'date', null, true], ['to', '帰着日', 'date', null, true], ['place', '方面', 'text', null, true, '例：東京方面（宿泊：横浜）'],
+    ['with', '同行者', 'text', null, false, 'いなければ空欄'], ['transport', '移動手段', 'select', ['自車', '社用車', '電車', '高速バス', '飛行機']],
+    ['purpose', '目的', 'text', null, true, '例：JTB首都圏店舗キャラバンに参加'], ['detail', '日程・宿泊など', 'textarea', null, false, '例：宿泊 〇〇ホテル 8,800円／1泊'],
+    ['advance', '仮払い金額（円）', 'money', null, false, '仮払いがなければ空欄'], ['advanceWhat', '仮払いの内訳', 'text', null, false, '交通費・会費・宿泊費等']] },
+  { k: 'report', t: '報告書', g: '報告', d: '研修・業務の結果を報告するとき（事後）', fields: [
+    ['kind', '種類', 'select', ['研修報告', '業務報告', 'その他'], true], ['subject', '件名', 'text', null, true, '例：11月 接遇研修 参加報告'],
+    ['date', '実施日', 'date'], ['content', '内容', 'textarea', null, true, '行ったこと、会った人、決まったこと'],
+    ['learn', '所感・学んだこと', 'textarea'], ['next', '今後の対応・現場への展開', 'textarea', null, false, '誰に、いつ、何を共有するか']] },
+  { k: 'leave', t: '有給休暇申請書', g: '届', d: '有給休暇を取りたいとき（事前に）', fields: [
+    ['kind', '休暇の種類', 'select', ['全日', '午前半休', '午後半休'], true], ['from', '開始日', 'date', null, true], ['to', '終了日', 'date', null, false, '1日だけなら空欄'],
+    ['days', '日数', 'text', null, false, '例：2日、0.5日'], ['reason', '理由', 'textarea', null, false, '書かなくても申請できます'],
+    ['handover', '不在中の引き継ぎ・連絡先', 'textarea', null, false, '例：予約の折り返しは○○さんに依頼済み']] },
+  { k: 'late', t: '遅刻・早退届', g: '届', d: '遅刻・早退したとき（事前にわかっているときも）', fields: [
+    ['kind', '種類', 'select', ['遅刻', '早退'], true], ['date', '日付', 'date', null, true], ['plan', '予定の時刻', 'text', null, false, '例：出勤 9:00'],
+    ['actual', '実際の時刻', 'text', null, false, '例：9:40 出勤'], ['reason', '理由', 'textarea', null, true],
+    ['contact', '連絡の有無・連絡先', 'text', null, false, '例：8:30 に〇〇さんへ電話']] },
+  { k: 'damage', t: '破損届', g: '届', d: '館内の物やお客様の物を壊した・壊れているのを見つけたとき', fields: [
+    ['subject', '件名', 'text', null, true, '例：結崎 3号室 湯呑み 1客 破損'], ['date', '発生日', 'date', null, true], ['time', '時刻', 'text', null, false, '例：18:20ごろ'],
+    ['place', '場所', 'text', null, true], ['item', '破損した物', 'text', null, true, '品名・数量'], ['detail', '状況', 'textarea', null, true, 'どのように壊れたか'],
+    ['cause', '原因', 'textarea'], ['amount', '損害の見込み額（円）', 'money', null, false, 'わからなければ空欄'], ['measure', '対応・再発防止', 'textarea']] },
+  { k: 'apology', t: '始末書', g: '報告', d: 'ミスや規則違反について、経緯と反省、再発防止策を出すとき', fields: [
+    ['subject', '件名', 'text', null, true, '例：10月15日 夕食の配膳間違いについて'], ['date', '発生日', 'date', null, true],
+    ['content', '事実の経緯', 'textarea', null, true, 'いつ、どこで、何が起きたか'], ['cause', '原因', 'textarea', null, true],
+    ['reflect', '反省', 'textarea'], ['prevent', '再発防止策', 'textarea', null, true, '自分が何を変えるか']] },
+  { k: 'incident', t: '事故・苦情・処理報告書', g: '報告', d: 'お客様の事故・ケガ、苦情、その対応を報告するとき', fields: [
+    ['kind', '区分', 'select', ['事故', '苦情', '事故・苦情', 'その他'], true], ['subject', '件名', 'text', null, true, '例：大浴場での転倒（軽傷）'],
+    ['date', '発生日', 'date', null, true], ['time', '時刻', 'text', null, false, '例：21:10ごろ'], ['place', '場所', 'text'],
+    ['guest', 'お客様（お名前・お部屋）', 'text', null, false, '例：〇〇様 外山 2号室'], ['content', '内容', 'textarea', null, true, '何が起きたか、お客様のお申し出'],
+    ['response', '対応・処理', 'textarea', null, true, '誰が、いつ、どう対応したか'], ['result', '結果・お客様の反応', 'textarea'], ['prevent', '再発防止策', 'textarea']] },
+];
+const A = { tab: 'queue', form: null, open: null, edit: null };
+const appBadge = () => S.ap && S.ap.apps ? S.ap.apps.filter(a => a.awaitingMe || a.confirmMe || (a.mine && a.status === 'returned')).length : 0;
+function appPill(a){
+  if (a.status === 'cancelled') return '<span class="pill" style="color:var(--muted)"><i></i>取り下げ</span>';
+  if (a.status === 'returned') return '<span class="pill" style="color:var(--crit)"><i></i>差し戻し</span>';
+  if (a.confirmMe) return '<span class="pill" style="color:var(--gold)"><i></i>社長の確認待ち（あなた）</span>';
+  if (a.status === 'approved' && a.cf) return `<span class="pill" style="color:var(--accent)"><i></i>承認済み${a.confirmed ? '・社長確認済み' : ''}</span>`;
+  if (a.status === 'approved') return a.form === 'trip' && a.phase === 1 ? '<span class="pill" style="color:var(--info)"><i></i>許可済み・報告待ち</span>' : '<span class="pill" style="color:var(--accent)"><i></i>承認済み</span>';
+  return `<span class="pill" style="color:var(--gold)"><i></i>${a.phase === 2 ? '報告：' : ''}${a.awaitingMe ? 'あなたの承認待ち' : esc(a.cur) + ' 確認中'}</span>`;
+}
+function appRows(list){
+  return list.length ? `<div class="nlist">${list.map(a => `<button class="nitem" data-aopen="${esc(a.id)}"><span class="dot ${a.awaitingMe || a.confirmMe ? '' : 'read'}"></span><span style="min-width:0">
+    <span><span class="tag">${esc(a.t)}</span>${a.unprinted && isAdmin() ? '<span class="tag must">PDF未印刷</span>' : ''}</span>
+    <span class="ntitle">${esc(a.subject)}</span>
+    <span class="nmeta">${esc(a.by)}・${esc(a.dept)}・${esc(a.date)}${a.amount ? '・' + yen(a.amount) : ''}</span>
+    <span style="display:block;margin-top:4px">${appPill(a)}</span></span></button>`).join('')}</div>` : '<p class="note" style="margin:0">ありません。</p>';
+}
+function applyList(){
+  const ap = S.ap;
+  if (!ap) return `<div class="card state"><b>読み込み中…</b></div>`;
+  if (ap.status !== 'OK') return errorCard(ap.message || '申請を読み込めませんでした。');
+  const q = ap.apps.filter(a => a.awaitingMe || a.confirmMe), mine = ap.apps.filter(a => a.mine);
+  const tabs = [['queue', '承認待ち', q.length], ['mine', '自分が出したもの', mine.filter(a => a.status === 'returned').length || null], ['new', '新しく出す']].concat(isAdmin() ? [['all', 'すべて']] : []);
+  let body;
+  if (A.tab === 'new') body = [['申請', '申請（費用・出張）'], ['届', '届出（休暇・勤怠・破損）'], ['報告', '報告']].map(g => `<h2 style="margin:${g[0] === '申請' ? 0 : 14}px 0 4px">${g[1]}</h2><div class="nlist">${FORMS.filter(f => f.g === g[0]).map(f => `<button class="nitem" data-aform="${f.k}"><span class="dot read"></span><span><span class="ntitle">${f.t}</span><span class="nmeta">${f.d}</span></span></button>`).join('')}</div>`).join('');
+  else body = appRows(A.tab === 'queue' ? q : A.tab === 'mine' ? mine : ap.apps);
+  return `<header><small>SEKITEI ISHIDA</small><h1>申請・報告</h1><p class="sub">${q.length ? `あなたの承認待ちが ${q.length}件 あります` : '稟議書・出張届・有給・遅刻早退・破損届・始末書・各種報告書'}</p></header>
+    <div class="fchips">${tabs.map(t => `<button class="fchip" data-atab="${t[0]}" aria-pressed="${A.tab === t[0]}">${t[1]}${t[2] ? ' ' + t[2] : ''}</button>`).join('')}</div>
+    <div class="card">${body}</div>`;
+}
+function fieldHtml(f, v){
+  const [k, label, type, opts, req, hint] = f, val = v[k] == null ? '' : v[k];
+  const lab = `${label}${req ? ' <span class="req">必須</span>' : ''}${hint ? `<span class="hint">${esc(hint)}</span>` : ''}`;
+  if (type === 'select') return `<label>${lab}<select name="${k}"><option value="">選んでください</option>${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  if (type === 'textarea') return `<label>${lab}<textarea name="${k}" style="min-height:90px">${esc(val)}</textarea></label>`;
+  if (type === 'lines') { const L = v.lines || []; return `<div class="lab2">${lab}</div>${[0, 1, 2, 3].map(i => `<div class="lrow"><span>${'①②③④'[i]}</span><input name="ln${i}" placeholder="品名" value="${esc(L[i] ? L[i][0] : '')}"><input name="la${i}" inputmode="numeric" placeholder="金額" value="${L[i] && L[i][1] ? L[i][1] : ''}"></div>`).join('')}`; }
+  if (type === 'money') return `<label>${lab}<input name="${k}" inputmode="numeric" value="${esc(val)}"></label>`;
+  return `<label>${lab}<input name="${k}" type="${type === 'date' ? 'date' : 'text'}" value="${esc(val)}"></label>`;
+}
+function applyForm(){
+  const f = FORMS.find(x => x.k === A.form), ed = A.edit;
+  const v = ed ? Object.assign({ subject: ed.subject }, ed.v) : {};
+  return `<button class="back" data-act="aback">← 申請の種類を選び直す</button>
+    <div class="card"><h2 style="margin-bottom:4px">${f.t}</h2><p class="nmeta" style="margin:0 0 12px">起案者 ${esc(S.ap.me)}・部署 ${esc(S.ap.dept || '未設定')}</p>
+    ${ed && ed.note ? `<div class="warnbox" style="margin-bottom:12px"><b>差し戻しの理由：</b>${esc(ed.note)}</div>` : ''}
+    <form class="form" id="aform">${f.fields.map(x => fieldHtml(x, v)).join('')}
+      <div class="row"><button class="btn" type="submit">${ed ? '直して出し直す' : '申請する'}</button><button class="btn ghost" type="button" data-act="aback">やめる</button></div></form></div>`;
+}
+function cancelCard(d){
+  if (!d.canCancel) return d.status === 'cancelled' ? `<div class="lockbox">この申請は取り下げられています${d.note ? '（理由：' + esc(d.note) + '）' : ''}。記録として残っています。</div>` : '';
+  const own = d.mine && (d.status === 'pending' || d.status === 'returned');
+  return `<div class="card"><h2 style="margin-bottom:6px">${own ? 'この申請を取り下げる' : '取り消す（管理者）'}</h2>
+    <p class="nmeta" style="margin:0 0 10px">${own ? '出し間違い・不要になったときに使います。取り下げても記録は残り、承認中の人には通知が届きます。' : '承認が終わったものも取り消せます。申請者に理由つきで通知が届きます。記録とPDFは残ります。'}</p>
+    <form class="form" id="xform"><label>理由${own ? '（任意）' : ' <span class="req">必須</span>'}<input name="reason" maxlength="300" placeholder="例：日付を間違えたため出し直します"></label>
+    <div class="row"><button class="btn danger" type="submit">${own ? '取り下げる' : '取り消す'}</button></div></form></div>`;
+}
+function applyDetail(){
+  const d = S.ap.detail;
+  if (!d || d.id !== A.open) return `<button class="back" data-act="aback">← 申請一覧</button><div class="card state"><b>読み込み中…</b></div>`;
+  const decide = d.awaitingMe ? `<div class="card"><h2 style="margin-bottom:10px">あなたの判断</h2><form class="form" id="dform">
+      <label>コメント（差し戻し・条件付きのときは必須）<textarea name="comment" style="min-height:80px"></textarea></label>
+      <div class="row"><button class="btn" type="submit" data-dec="ok">承認する</button><button class="btn ghost" type="submit" data-dec="cond">条件付きで承認</button><button class="btn danger" type="submit" data-dec="back">差し戻す</button></div></form></div>` : '';
+  const conf = d.confirmMe ? `<div class="card"><h2 style="margin-bottom:6px">社長の確認</h2><p class="nmeta" style="margin:0 0 10px">この書類は支配人の承認で完了しています。目を通したら確認の印を押してください。</p>
+      <form class="form" id="cform"><label>コメント（任意）<textarea name="comment" style="min-height:70px"></textarea></label>
+      <div class="row"><button class="btn" type="submit">確認しました（印を押す）</button></div></form></div>` : '';
+  const trip = d.mine && d.form === 'trip' && d.status === 'approved' && d.phase === 1 ? `<div class="card"><h2 style="margin-bottom:10px">出張報告を書く</h2>
+      ${d.reportBack ? `<div class="warnbox" style="margin-bottom:10px"><b>報告の差し戻し：</b>${esc(d.reportBack)}</div>` : ''}
+      <form class="form" id="tform"><label>報告 <span class="req">必須</span><span class="hint">社名・面談者・内容・結果・課題等</span><textarea name="report" style="min-height:140px">${esc(d.report)}</textarea></label>
+      <p class="note" style="margin:0">出張精算書は、これまでどおり経理へ提出してください。</p>
+      <div class="row"><button class="btn" type="submit">出張報告を出す</button></div></form></div>` : '';
+  const buy = d.mine && d.form === 'buy' && d.status === 'approved' ? `<div class="card"><h2 style="margin-bottom:10px">購入・納品の記入</h2><form class="form" id="bform">
+      <label>購入日<input type="date" name="buyDate" value="${esc(d.v.buyDate || '')}"></label><label>納品確認日<input type="date" name="deliverDate" value="${esc(d.v.deliverDate || '')}"></label>
+      <label>事由（予定日と違うとき）<input name="buyWhy" value="${esc(d.v.buyWhy || '')}"></label><div class="row"><button class="btn" type="submit">記入してPDFを保存し直す</button></div></form></div>` : '';
+  const redo = d.mine && d.status === 'returned' ? `<div class="warnbox"><b>差し戻しの理由：</b>${esc(d.note)}<div class="row" style="margin-top:8px"><button class="btn" data-act="aredo">内容を直して出し直す</button></div></div>` : '';
+  const pdfs = (d.pdfs || []).length ? `<div class="card"><div class="card-h"><h2>保管PDF</h2><span class="nmeta">最後の承認で自動保存</span></div>
+      <p class="nmeta" style="margin:0 0 8px">Googleドライブ：${esc(d.pdfFolder)}</p>
+      ${d.pdfs.map((p, i) => `<div class="pdfrow"><span class="pdf-ic">PDF</span><span style="min-width:0"><b>${esc(p.name)}</b><span class="nmeta">${esc(p.date)} 保存・${p.printed ? esc(p.printed) + ' 印刷済み' : '未印刷'}</span></span>${isAdmin() ? `<button class="btn ghost" data-printed="${i}">${p.printed ? '未印刷に戻す' : '印刷済みにする'}</button>` : ''}</div>`).join('')}</div>` : '';
+  return `<div class="row" style="justify-content:space-between"><button class="back" data-act="aback">← 申請一覧</button><button class="btn ghost" data-act="aprint">印刷・PDFで保存</button></div>
+    ${redo}<div class="paperwrap" id="paper">${d.paper}</div>
+    <div class="card"><div class="card-h"><h2>承認の流れ</h2>${appPill(d)}</div><ol class="rlog">${d.route.map(s => `<li style="border-color:${s.now ? 'var(--gold)' : s.done.length && !s.skipped ? 'var(--accent)' : 'var(--line)'}">
+      <b>${esc(s.label)}${s.now ? '（確認中）' : ''}</b><span class="nmeta">${s.skipped ? '省略（同じ人が承認済み）' : esc(s.who.join(s.all ? '・' : ' / '))}${s.done.length && !s.skipped ? '　承認：' + esc(s.done.join('、')) : ''}</span></li>`).join('')}
+      ${d.confirm ? `<li style="border-color:${d.confirm.done.length ? 'var(--accent)' : 'var(--line)'};border-left-style:dashed"><b>${esc(d.confirm.label)}</b><span class="nmeta">${esc(d.confirm.who.join(' / ') || '未設定')}　${d.confirm.done.length ? '確認：' + esc(d.confirm.done.join('、')) : '任意（押さなくても完了）'}</span></li>` : ''}</ol></div>
+    ${decide}${conf}${trip}${buy}${pdfs}${cancelCard(d)}`;
+}
+
+/* ---------- 画面の切り替え ---------- */
+
+/* ---------- メンバー（出勤状況） ---------- */
+const M = { day: 'today', filter: 'all', data: {}, open: null, q: '', dept: '', skill: '' };
+const SHIFT_P = ['朝', 'C/out', '昼', 'C/in', '夜'];
+const SGRP = { work: ['出勤中', '中抜け', '出勤前', '退勤', '出勤'], off: ['休み', '予定なし'], trip: ['出張・研修'] };
+const MCOL = { '出勤中': 'var(--accent)', '中抜け': 'var(--gold)', '出勤前': 'var(--info)', '退勤': 'var(--muted)', '休み': 'var(--muted)', '予定なし': 'var(--muted)', '出勤': 'var(--info)', '出張・研修': '#9a6fbf' };
+const tm = m => { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+/* 「11:59まで」は「12:00まで」と見せる（シフト表は終わりの1分前で書いてある） */
+const segsOf = ps => { const out = []; ps.forEach(p => { const l = out[out.length - 1]; if (l && p.s - l.e <= 1) l.e = p.e; else out.push({ s: p.s, e: p.e }); }); return out; };
+function mState(p, live){
+  if (!p.periods.length) return { st: /出張|研修/.test(p.pat) ? '出張・研修' : p.pat ? '休み' : '予定なし', note: p.pat === '休み' ? '' : p.pat };
+  const sg = segsOf(p.periods);
+  if (!live) return { st: '出勤', note: '' };
+  const d = new Date(), n = d.getHours() * 60 + d.getMinutes();
+  const now = n;
+  const cur = p.periods.find(x => now >= x.s && now <= x.e);
+  if (cur) { const s = sg.find(x => now >= x.s && now <= x.e); return { st: '出勤中', pos: cur.pos, note: tm(s.e + 1) + 'まで' }; }
+  if (now < sg[0].s) return { st: '出勤前', note: tm(sg[0].s) + 'から' };
+  const next = sg.find(x => x.s > now);
+  if (next) return { st: '中抜け', note: tm(next.s) + 'に戻り' };
+  return { st: '退勤', note: tm(sg[sg.length - 1].e + 1) + 'に退勤' };
+}
+const mPill = st => `<span class="pill" style="color:${MCOL[st] || 'var(--muted)'}"><i></i>${esc(st)}</span>`;
+
+const POS_NAME = p => ({ 'フロント': 'フロント', '事務所': '事務所', '和': '和', '洗い場': '洗い場', '喫茶': '喫茶', '管理職': '管理職' }[p] || p || 'その他');
+const SBAR = [['出勤中', '#6fbf7f'], ['中抜け', '#e3a14a'], ['出勤前', '#7fa8d6'], ['退勤', '#9aa39c'], ['休み', '#c5cbc6'], ['出張・研修', '#b48ad1']];
+/* 状態の数え方（ホームとメンバーで共通） */
+function shiftCounts(people){
+  const c = {}, pos = {};
+  people.forEach(p => { const s = mState(p, true); c[s.st] = (c[s.st] || 0) + 1; if (s.st === '出勤中') { const k = POS_NAME(s.pos); pos[k] = (pos[k] || 0) + 1; } });
+  return { c: c, pos: pos };
+}
+function stackBar(c){
+  const items = SBAR.filter(x => c[x[0]]), total = items.reduce((a, x) => a + c[x[0]], 0) || 1;
+  return `<div class="sbar" role="img" aria-label="${items.map(x => x[0] + ' ' + c[x[0]] + '人').join('、')}">${items.map(x => `<i style="flex:${c[x[0]]};background:${x[1]}"></i>`).join('')}</div>
+    <div class="slegend">${items.map(x => `<span><i style="background:${x[1]}"></i>${x[0]} ${c[x[0]]}</span>`).join('')}</div>`;
+}
+const AVC = ['#3d6b45', '#94701f', '#3a6593', '#8a4b6e', '#6b5a3d', '#2f6f6a', '#7a5230'];
+const avColor = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 997; return AVC[h % AVC.length]; };
+
+function membersView(){
+  const modeChips = isAdmin() ? `<div class="fchips"><button class="fchip" data-mmode="shift" aria-pressed="${M.mode !== 'admin'}">出勤状況</button><button class="fchip" data-mmode="admin" aria-pressed="${M.mode === 'admin'}">メンバー管理</button></div>` : '';
+  if (M.mode === 'admin' && isAdmin()) return `<header><small>SEKITEI ISHIDA</small><h1>メンバー</h1><p class="sub">入社・退社・部署異動・権限を管理します（管理者だけに表示）。</p></header>` + modeChips + memAdmin();
+  const d = M.data[M.day], live = M.day === 'today';
+  const dayChips = `<div class="fchips">${[['today', '今日'], ['tomorrow', '明日']].map(t => `<button class="fchip" data-mday="${t[0]}" aria-pressed="${M.day === t[0]}">${t[1]}</button>`).join('')}</div>`;
+  const headOf = n => `<header><small>SEKITEI ISHIDA</small><h1>メンバー</h1><p class="sub">${n != null ? n + '名・' : ''}名前、部署、対応できる業務で探せます。</p></header>` + modeChips + dayChips;
+  if (!d) return headOf() + `<div class="card state"><b>読み込み中…</b></div>`;
+  if (d.status !== 'OK') return headOf() + errorCard(d.message || 'シフト表を読み込めませんでした。');
+  // シフト表の人と対応表の人をまとめる
+  const roster = d.roster || [], byKey = {};
+  roster.forEach(r => byKey[r.key] = r);
+  const seen = {}, list = [];
+  (d.people || []).forEach(p => { const r = byKey[p.key]; seen[p.key] = 1; list.push({ p: p, name: r ? r.name : p.name, key: p.key, dept: (r && r.dept) || p.group, kana: r ? r.kana : '', skills: r ? r.skills : [], inShift: true }); });
+  roster.forEach(r => { if (!seen[r.key]) list.push({ p: { name: r.name, key: r.key, group: '', pat: '', periods: [] }, name: r.name, key: r.key, dept: r.dept, kana: r.kana, skills: r.skills, inShift: false }); });
+  list.forEach(x => Object.assign(x, x.inShift ? mState(x.p, live) : { st: 'シフト表なし', note: '' }));
+  const depts = list.map(x => x.dept).filter((v, i, a) => v && a.indexOf(v) === i);
+  const skills = list.reduce((a, x) => a.concat(x.skills), []).filter((v, i, a) => a.indexOf(v) === i);
+  const filtered = () => { const q = (M.q || '').trim();
+  let shown = list.filter(x => (!M.sf || M.sf === 'all' || (SGRP[M.sf] || []).indexOf(x.st) >= 0) && (!M.dept || x.dept === M.dept) && (!M.skill || x.skills.indexOf(M.skill) >= 0) &&
+    (!q || (x.name + x.key + x.kana + x.skills.join(' ') + x.dept).indexOf(q) >= 0));
+  const order = ['出勤中', '中抜け', '出勤前', '出勤', '退勤', '休み', '出張・研修', '予定なし', 'シフト表なし'];
+  return shown.slice().sort((a, b) => (order.indexOf(a.st) - order.indexOf(b.st)) || (depts.indexOf(a.dept) - depts.indexOf(b.dept))); };
+  const cnt = {}; list.filter(x => x.inShift).forEach(x => cnt[x.st] = (cnt[x.st] || 0) + 1);
+  const working = (cnt['出勤中'] || 0) + (cnt['中抜け'] || 0);
+  const info = `<div class="card"><div class="card-h"><h2>${live ? 'いまの出勤状況' : '明日の出勤予定'}</h2><span class="nmeta">${esc(d.date)}（${esc(d.wd)}）${live ? `・${working}／${list.filter(x => x.inShift).length}名 出勤中` : `・${cnt['出勤'] || 0}名 出勤`}</span></div>
+    ${d.missing ? `<p class="note" style="margin:0">${d.missing === 'file' ? 'この月のシフト表（例：R8.10シフト）が見つかりません。' : `シフト表に「${esc(d.sheet)}」のシートがまだありません。シフトが出たら表示されます。`}</p>` : stackBar(cnt)}
+    ${d.plan ? `<p class="nbody" style="margin:10px 0 0">予定：${esc(d.plan)}</p>` : ''}
+    ${d.counts && d.counts.length ? `<div class="row" style="margin-top:8px;gap:6px">${d.counts.map(c => `<span class="tag">${esc(c.label)} ${esc(c.g)}組 ${esc(c.n)}名</span>`).join('')}</div>` : ''}
+    ${skills.length ? `<p class="eyebrow" style="margin:14px 0 6px">対応できる業務で探す</p><div class="row" style="gap:6px">${skills.map(k => `<button class="fchip" data-mskill="${esc(k)}" aria-pressed="${M.skill === k}">${esc(k)}</button>`).join('')}</div>` : ''}</div>`;
+  const search = `<div class="msearch"><input type="search" id="mq" value="${esc(M.q || '')}" placeholder="名前・ふりがな・対応できる業務で検索"><select id="mdept"><option value="">すべての部署</option>${depts.map(x => `<option ${x === M.dept ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`;
+  const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+  const card = x => {
+    const p = x.p, sg = segsOf(p.periods), me = x.key === d.me;
+    const cells = SHIFT_P.map(per => { const q2 = p.periods.find(y => y.p === per); const on = live && q2 && nowMin >= q2.s && nowMin <= q2.e;
+      return `<span class="pcell ${on ? 'on' : ''} ${q2 ? '' : 'off'}"><small>${per}</small>${q2 ? esc(q2.pos || '—') : '—'}</span>`; }).join('');
+    return `<div class="card mcard"><div class="mtop"><span class="av" style="background:${avColor(x.dept || x.name)}">${esc(x.name.charAt(0))}</span><span style="min-width:0">
+        <b class="mname">${esc(x.name)}${me ? ' <span class="tag">自分</span>' : ''}</b><span class="nmeta">${esc(x.dept || '部署 未設定')}</span></span></div>
+      <div class="mshift">${x.inShift ? (sg.length ? `${live ? '今日' : '明日'}のシフト <b>${sg.map(s => tm(s.s) + '〜' + tm(s.e + 1)).join(' / ')}</b>${p.pat ? `（${esc(p.pat)}）` : ''}` : `${live ? '今日' : '明日'}は <b>${esc(p.pat || '予定なし')}</b>`) : '<span class="nmeta">シフト表に名前がありません</span>'}</div>
+      ${x.inShift && p.periods.length ? `<div class="pcells">${cells}</div>` : ''}
+      <div class="row" style="gap:6px;margin-top:10px">${x.st !== 'シフト表なし' ? mPill(x.st) : ''}${x.note && live ? `<span class="nmeta">${esc(x.pos ? x.pos + '・' : '')}${esc(x.note)}</span>` : ''}${x.skills.map(k => `<span class="tag">${esc(k)}</span>`).join('')}</div></div>`;
+  };
+  const gc = k => list.filter(x => SGRP[k].indexOf(x.st) >= 0).length;
+  const sfChips = `<div class="fchips">${[['all', 'すべて', list.length], ['work', '出勤', gc('work')], ['off', '休み', gc('off')]].concat(gc('trip') ? [['trip', '出張・研修', gc('trip')]] : []).map(c => `<button class="fchip" data-msf="${c[0]}" aria-pressed="${(M.sf || 'all') === c[0]}">${c[1]} ${c[2]}</button>`).join('')}</div>`;
+  M.renderList = () => { const shown = filtered(); return shown.length ? `<div class="mgrid">${shown.map(card).join('')}</div>` : '<div class="card"><p class="note" style="margin:0">該当する人はいません。</p></div>'; };
+  return headOf(list.length) + info + sfChips + search + `<div id="mlist">${M.renderList()}</div>` +
+    `<p class="note">シフト表の変更は2分ほどで反映されます。${isAdmin() ? '部署・ふりがな・対応できる業務は「メンバー管理」で設定できます。' : ''}</p>`;
+}
+async function loadMembers(day, force){
+  if (M.data[day] && !force) return;
+  try { M.data[day] = await call('members', { day: day }, 'raw'); }
+  catch (e) { M.data[day] = { status: 'ERROR', message: (e && e.message) || String(e) }; }
+  if (S.tab === 'members') draw();
+}
+/* 今日の画面を開いている間は、1分ごとに状態を描き直し、5分ごとに読み直す */
+setInterval(() => { const ae = document.activeElement; if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return; if (document.querySelector('#app form') || M.mode === 'admin') return; /* 入力中の画面は描き直さない */ if ((S.tab === 'members' || S.tab === 'home') && M.day === 'today' && !document.hidden) { if (S.tab === 'home') { draw(); return; } if (Date.now() - (M.at || 0) > 3e5) { M.at = Date.now(); loadMembers('today', true); } else draw(); } }, 60000);
+
+/* ---------- カレンダー ---------- */
+const C = { ym: null, data: {}, day: null, open: null, add: false, busy: false };
+const WD = '日月火水木金土';
+const ymOf = d => d.getFullYear() + '-' + (d.getMonth() + 1);
+const isoD = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const evOn = (e, d) => e.sd <= d && d <= e.ed;
+const evTime = e => e.all ? (e.sd !== e.ed ? `終日（〜${+e.ed.slice(5, 7)}/${+e.ed.slice(8)}）` : '終日') : `${e.st}〜${e.et}`;
+
+function calView(){
+  if (!C.ym) C.ym = ymOf(new Date());
+  const d = C.data[C.ym];
+  const [y, m] = C.ym.split('-').map(Number);
+  const head = `<header><small>SEKITEI ISHIDA</small><h1>カレンダー</h1><p class="sub">「石苔亭いしだ」のGoogleカレンダーの予定です。</p></header>`;
+  const nav = `<div class="row" style="justify-content:space-between;align-items:center">
+    <button class="btn ghost" data-cmove="-1" aria-label="前の月">‹ 前の月</button><h2 style="margin:0">${y}年${m}月</h2><button class="btn ghost" data-cmove="1" aria-label="次の月">次の月 ›</button></div>`;
+  if (!d) return head + nav + `<div class="card state"><b>読み込み中…</b></div>`;
+  if (d.status !== 'OK') return head + nav + errorCard(d.message || 'カレンダーを読み込めませんでした。');
+  const admin = d.role === 'admin';
+  const hol = {}; (d.holidays || []).forEach(h => hol[h.d] = h.t);
+  const first = new Date(y, m - 1, 1).getDay(), last = new Date(y, m, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<span></span>';
+  for (let n = 1; n <= last; n++) {
+    const iso = isoD(y, m, n), wd = (first + n - 1) % 7, cnt = d.events.filter(e => evOn(e, iso)).length;
+    const cls = [iso === d.today ? 'today' : '', C.day === iso ? 'sel' : '', wd === 0 || hol[iso] ? 'sun' : wd === 6 ? 'sat' : ''].join(' ');
+    cells += `<button class="cday ${cls}" data-cday="${iso}" aria-pressed="${C.day === iso}" aria-label="${m}月${n}日 予定${cnt}件"><b>${n}</b><i>${cnt ? '•'.repeat(Math.min(cnt, 3)) : ''}</i></button>`;
+  }
+  const grid = `<div class="card"><div class="cgrid">${[...WD].map((w, i) => `<span class="cwd ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</span>`).join('')}${cells}</div></div>`;
+  // 一覧：日を選んだらその日、選んでいなければ（今月なら今日から）月末まで
+  const startD = C.day || (d.today.slice(0, 7) === isoD(y, m, 1).slice(0, 7) ? d.today : isoD(y, m, 1));
+  const days = [];
+  for (let n = 1; n <= last; n++) { const iso = isoD(y, m, n); if (C.day ? iso === C.day : iso >= startD) days.push(iso); }
+  const blocks = days.map(iso => {
+    const evs = d.events.filter(e => evOn(e, iso)).sort((a, b) => (b.all - a.all) || a.st.localeCompare(b.st, 'ja', { numeric: true }));
+    if (!evs.length && !hol[iso] && !C.day) return '';
+    const dt = new Date(iso + 'T00:00'), wd = dt.getDay();
+    return `<div class="card"><h2 style="margin-bottom:6px" class="${wd === 0 || hol[iso] ? 'sunt' : wd === 6 ? 'satt' : ''}">${+iso.slice(5, 7)}月${+iso.slice(8)}日（${WD[wd]}）${iso === d.today ? ' <span class="tag">今日</span>' : ''}${hol[iso] ? ` <span class="tag">${esc(hol[iso])}</span>` : ''}</h2>
+      ${evs.length ? `<div class="nlist">${evs.map(e => { const k = e.id + '|' + iso, op = C.open === k, more = e.loc || e.desc || e.by; return `<div class="cev"><button class="nitem" data-copen="${esc(k)}" aria-expanded="${op}"><span class="dot read"></span><span style="min-width:0;flex:1">
+        <span class="nmeta">${esc(evTime(e))}</span><span class="ntitle">${esc(e.title)}</span>${more && !op ? '<span class="nmeta">押すと詳しく見られます</span>' : ''}</span></button>
+        ${op ? `<div class="cmore">${e.loc ? `<div class="nmeta">場所：${esc(e.loc)}</div>` : ''}${e.desc ? `<div class="nbody cdesc">${linkify(e.desc)}</div>` : ''}${e.by ? `<div class="nmeta">ポータルから追加：${esc(e.by)}</div>` : ''}${!more ? '<div class="nmeta">詳しい内容はありません</div>' : ''}
+          ${admin && e.by ? `<div class="row" style="margin-top:8px"><button class="btn ghost" data-cdel="${esc(e.id)}">この予定を削除</button></div>` : ''}</div>` : ''}</div>`; }).join('')}</div>`
+      : '<p class="note" style="margin:0">予定はありません。</p>'}</div>`;
+  }).join('');
+  return head + nav + grid +
+    (admin ? `<div class="row"><button class="btn" data-act="caddopen">＋ 予定を追加する</button>${C.day ? '<button class="btn ghost" data-act="callall">月の一覧に戻す</button>' : ''}</div>`
+      : C.day ? `<div class="row"><button class="btn ghost" data-act="callall">月の一覧に戻す</button></div>` : '') +
+    (blocks || `<div class="card"><p class="note" style="margin:0">この月の予定はありません。</p></div>`) +
+    `<p class="note">予定の変更はGoogleカレンダーから行えます。変更は2分ほどで反映されます。</p>`;
+}
+function calAdd(){
+  const def = C.day || (C.data[C.ym] && C.data[C.ym].today) || '';
+  return `<button class="back" data-act="cback">← カレンダー</button>
+    <div class="card"><h2 style="margin-bottom:12px">予定を追加する</h2>
+    <form class="form" id="kform">
+      <label>件名<input name="title" required maxlength="100" placeholder="例：全体ミーティング"></label>
+      <label>日付<input type="date" name="date" required value="${esc(def)}"></label>
+      <label class="chk"><input type="checkbox" name="all" id="kall"> 終日の予定</label>
+      <div id="ktime" class="row" style="gap:10px"><label style="flex:1">開始<input type="time" name="start" value="10:00"></label><label style="flex:1">終了<input type="time" name="end" value="11:00"></label></div>
+      <label id="kend" hidden>最終日（何日か続くとき）<input type="date" name="endDate"></label>
+      <label>場所（任意）<input name="loc" maxlength="100"></label>
+      <label>メモ（任意）<textarea name="memo" maxlength="1000" style="min-height:90px"></textarea></label>
+      <div class="row"><button class="btn" type="submit">追加する</button><button class="btn ghost" type="button" data-act="cback">やめる</button></div>
+      <p class="note" style="margin:0">Googleカレンダー「石苔亭いしだ」に入ります。</p>
+    </form></div>`;
+}
+async function loadCal(ym, force){
+  if (C.data[ym] && !force) return;
+  try { C.data[ym] = await call('cal', { ym: ym }, 'raw'); }
+  catch (e) { C.data[ym] = { status: 'ERROR', message: (e && e.message) || String(e) }; }
+  if (S.tab === 'cal') draw();
+}
+
+/* ---------- マニュアル（Googleドキュメント） ---------- */
+const W = { list: null, cat: 'all', q: '', hits: null, open: null, docs: {}, busy: false };
+function wikiView(){
+  const head = `<header><small>SEKITEI ISHIDA</small><h1>Wiki</h1><p class="sub">館内のきまりや知っておきたいことを、分類ごとにまとめています。</p></header>`;
+  const l = W.list;
+  if (!l) return head + `<div class="card state"><b>読み込み中…</b></div>`;
+  if (l.status !== 'OK') return head + errorCard(l.message || 'Wikiを読み込めませんでした。');
+  const search = `<form class="form" id="wsearch" style="gap:8px"><div class="row" style="gap:8px;flex-wrap:nowrap"><input name="q" type="search" value="${esc(W.q)}" placeholder="キーワードで探す（本文も探します）" style="flex:1;min-width:0" enterkeyhint="search"><button class="btn" type="submit">探す</button></div></form>`;
+  let docs = l.docs;
+  if (W.hits) docs = docs.filter(d => W.hits.indexOf(d.id) >= 0 || d.title.indexOf(W.q) >= 0);
+  if (W.cat !== 'all') docs = docs.filter(d => d.cat === W.cat);
+  const newer = l.docs.filter(d => d.isNew).sort((a, b) => b.t - a.t);
+  const chips = `<div class="fchips"><button class="fchip" data-wcat="all" aria-pressed="${W.cat === 'all'}">すべて ${l.docs.length}</button>${l.cats.map(c => `<button class="fchip" data-wcat="${esc(c)}" aria-pressed="${W.cat === c}">${esc(c)} ${l.docs.filter(d => d.cat === c).length}</button>`).join('')}</div>`;
+  const item = (d, sc) => `<button class="nitem" data-wopen="${esc(d.id)}"><span class="dot read"></span><span style="min-width:0"><span>${sc ? `<span class="tag">${esc(d.cat)}</span>` : ''}${d.isNew ? '<span class="tag must">更新</span>' : ''}</span><span class="ntitle">${esc(d.title)}</span><span class="nmeta">${esc(d.upd)} 更新</span></span></button>`;
+  const groups = W.cat === 'all' && !W.hits ? l.cats.map(c => ({ c: c, ds: docs.filter(d => d.cat === c) })).filter(g => g.ds.length) : [{ c: '', ds: docs }];
+  const admin = l.role === 'admin' && l.folderUrl ? `<p class="note">管理者の方へ：ページを増やす・直すときは、<a href="${esc(l.folderUrl)}" target="_blank" rel="noopener">Wiki用フォルダ</a>の分類フォルダにGoogleドキュメントを入れてください。</p>` : '';
+  return head + search +
+    (W.hits ? `<div class="row" style="justify-content:space-between"><span class="nmeta">「${esc(W.q)}」の結果 ${docs.length}件</span><button class="btn ghost" data-act="wclear">検索をやめる</button></div>` : '') +
+    (!W.hits && W.cat === 'all' && newer.length ? `<div class="card"><h2 style="margin-bottom:6px">最近更新されたもの</h2><div class="nlist">${newer.slice(0, 3).map(d => item(d, true)).join('')}</div></div>` : '') +
+    chips +
+    (docs.length ? groups.map(g => `<div class="card">${g.c ? `<h2 style="margin-bottom:6px">${esc(g.c)}</h2>` : ''}<div class="nlist">${g.ds.map(d => item(d, !g.c && W.cat === 'all')).join('')}</div></div>`).join('')
+      : `<div class="card"><p class="note" style="margin:0">${l.docs.length ? '該当するページはありません。' : 'まだページがありません。'}</p></div>`) + admin;
+}
+function wikiDoc(){
+  const j = W.docs[W.open];
+  const back = `<button class="back" data-act="wback">← Wiki一覧</button>`;
+  if (!j) return back + `<div class="card state"><b>読み込み中…</b></div>`;
+  if (j.status !== 'OK') return back + errorCard(j.message || 'このページを開けませんでした。');
+  return back + `<article class="card wdoc"><div><span class="tag">${esc(j.doc.cat)}</span><span class="nmeta" style="display:inline">${esc(j.doc.upd)} 更新</span></div>
+    <h1 class="wtitle">${esc(j.doc.title)}</h1>${j.html || '<p class="note">中身がまだありません。</p>'}</article>
+    ${j.editUrl ? `<p class="note"><a href="${esc(j.editUrl)}" target="_blank" rel="noopener">Googleドキュメントで直す</a>（管理者だけに表示）</p>` : ''}`;
+}
+async function loadWiki(fresh){
+  try { W.list = await call('wiki', { fresh: !!fresh }, 'raw'); } catch (e) { W.list = { status: 'ERROR', message: (e && e.message) || String(e) }; }
+  if (S.tab === 'wiki') draw();
+}
+async function openWiki(id){
+  W.open = id; draw(); window.scrollTo(0, 0);
+  if (W.docs[id] && W.docs[id].status === 'OK') return;
+  try { W.docs[id] = await call('wikiGet', { id: id }, 'raw'); } catch (e) { W.docs[id] = { status: 'ERROR', message: (e && e.message) || String(e) }; }
+  if (S.tab === 'wiki') draw();
+}
+
+/* ---------- ホーム ---------- */
+const H = { data: null, editGoal: false, editWord: false, editStay: '', busy: false };
+const man = n => n >= 1e4 ? Math.round(n / 1e4).toLocaleString('ja-JP') : (n / 1e4).toFixed(1);
+function goalCard(h){
+  const g = h.goal, admin = h.role === 'admin';
+  const form = `<form class="form" id="hgoal" style="margin-top:12px"><label>${h.month}月の付帯売上の目標（円）<input name="amount" inputmode="numeric" required value="${g.amount || ''}" placeholder="例：2500000"></label>
+    <div class="row"><button class="btn" type="submit">保存する</button>${g.amount ? '<button class="btn ghost" type="button" data-act="hgoalx">やめる</button>' : ''}</div></form>`;
+  if (!g.amount) return `<div class="card"><div class="card-h"><h2>${h.month}月の付帯売上の目標</h2><span class="scope">全員に表示</span></div>
+    <p class="note" style="margin:0">今月の目標はまだ入っていません。${admin ? '' : '管理者が入力すると、ここに残りが表示されます。'}</p>${admin ? form : ''}</div>`;
+  if (g.actual == null) return `<div class="card"><h2>${h.month}月の付帯売上の目標</h2><p class="note">売上表を読み込めませんでした。${esc(g.error || '')}</p></div>`;
+  const rest = Math.max(0, g.amount - g.actual), rate = g.actual / g.amount;
+  const done = g.lastDay || Math.max(h.today - 1, 0), left = Math.max(h.days - done, 0);
+  const pace = done / h.days, perDay = left ? rest / left : 0;
+  const st = rate >= 1 ? ['達成', 'var(--accent)'] : rate >= pace ? ['順調', 'var(--accent)'] : rate >= pace * 0.9 ? ['あと少し', 'var(--gold)'] : ['巻き返し', 'var(--crit)'];
+  const cheer = rate >= 1 ? '目標達成です。ここからの上積みも大切に。' : rate >= pace ? '目標に向けて順調です。この調子で一日一日を丁寧に。'
+    : rate >= pace * 0.9 ? '目安まであと少し。おすすめの一言を、もう一組に。' : '目安より遅れています。みんなで声をかけ合っていきましょう。';
+  return `<div class="card goal"><div class="card-h"><span class="eyebrow">${h.month}月の付帯売上の目標まで あと</span><span class="scope">全員に表示</span></div>
+    <div class="goalgrid"><div>
+      <div class="big">${rest ? man(rest) : '0'}<small style="font-size:18px"> 万円</small></div>
+      <div class="eyebrow">目標 ${man(g.amount)}万円 ／ ${done ? `${h.month}月${done}日までの` : ''}累計 ${man(g.actual)}万円</div>
+      <div class="gbar" role="img" aria-label="達成率${(rate * 100).toFixed(1)}%、今日時点の目安${(pace * 100).toFixed(1)}%"><i style="width:${Math.min(rate, 1) * 100}%"></i><b style="left:${Math.min(pace, 1) * 100}%"></b></div>
+      <div class="row" style="justify-content:space-between;font-size:12px"><span class="eyebrow">達成率 ${(rate * 100).toFixed(1)}%</span><span style="color:var(--gold)">｜ 今日時点の目安 ${(pace * 100).toFixed(1)}%</span></div>
+    </div><div class="gstats">
+      <div class="stat"><b>${left}日</b><span>今月の残り日数</span></div>
+      <div class="stat"><b>${left ? man(perDay) + '万円' : '—'}</b><span>1日あたりの目安</span></div>
+      <div class="stat"><b>${(rate * 100).toFixed(1)}%</b><span>現在の達成率</span></div>
+      <div class="stat"><b style="color:${st[1]}">${st[0]}</b><span>目安との比較</span></div>
+    </div></div>
+    <div class="cheer">${cheer}</div>
+    ${g.parts ? `<p class="note">内訳：飲料 ${yen(g.parts.drink)}・別注 ${yen(g.parts.betsu)}・エステ ${yen(g.parts.este)}（${esc(g.updatedAt)} 時点）</p>` : ''}
+    ${admin ? (H.editGoal ? form : `<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="hgoal">目標の数字を更新する</button></div>`) : ''}</div>`;
+}
+function homeView(){
+  const h = H.data;
+  if (!h) return `<div class="card state"><b>読み込み中…</b></div>`;
+  if (h.status !== 'OK') return errorCard(h.message || 'ホームを読み込めませんでした。');
+  const u = unreadCount(), ab = appBadge();
+  const word = h.word ? `<div class="card hword"><span class="wmark">${esc((h.word.by || '').charAt(0))}</span><div style="min-width:0">
+      <div class="eyebrow">${esc(h.word.by)}より 今日のひとこと${h.word.at ? `・${esc(h.word.at)}` : ''}</div><p class="wtext">${esc(h.word.text)}</p></div></div>` : '';
+  const wform = `<form class="form card" id="hword"><label>今日のひとこと（200文字まで）<textarea name="text" maxlength="200" required style="min-height:80px" placeholder="例：紅葉の見頃が近づいてきました。お客様に「今がいちばん」の景色を、一言添えてお伝えしましょう。"></textarea></label>
+    <div class="row"><button class="btn" type="submit">載せる</button><button class="btn ghost" type="button" data-act="hwordx">やめる</button></div></form>`;
+  const todo = [];
+  if (u) todo.push(`<button class="nitem" data-go="notice"><span class="dot"></span><span><span class="ntitle">未確認のお知らせ ${u}件</span><span class="nmeta">押すとお知らせを開きます</span></span></button>`);
+  if (ab) todo.push(`<button class="nitem" data-go="apply"><span class="dot"></span><span><span class="ntitle">申請で対応が必要なもの ${ab}件</span><span class="nmeta">承認・確認・差し戻しの直し</span></span></button>`);
+  const ev = h.events, evList = (l) => l && l.length ? `<ul class="hev">${l.slice(0, 6).map(e => `<li><span class="nmeta">${esc(e.time)}</span>${esc(e.title)}</li>`).join('')}${l.length > 6 ? `<li class="nmeta">ほか ${l.length - 6}件</li>` : ''}</ul>` : '<p class="note" style="margin:4px 0 0">予定はありません</p>';
+  return `<header><small>SEKITEI ISHIDA</small><h1>おつかれさまです、${esc(h.name)}さん。</h1><p class="sub">${esc(h.date)}　未確認のお知らせ ${u}件</p></header>
+    ${H.editWord ? wform : word}
+    ${h.canWord && !H.editWord ? `<div><button class="btn ghost" data-act="hword">${h.word ? 'ひとことを書き直す' : '＋ 今日のひとことを書く'}</button></div>` : ''}
+    ${todo.length ? `<div class="card"><h2 style="margin-bottom:4px">やること</h2><div class="nlist">${todo.join('')}</div></div>` : ''}
+    ${h.stayTeam ? stayCard(h) : ''}${h.stayTeam && h.role !== 'admin' ? '' : goalCard(h)}
+    <div class="hgrid">
+      <div class="card"><div class="card-h"><h2>今日・明日の予定</h2><button class="lnk" data-go="cal">予定を見る →</button></div>
+        ${ev ? `<div class="eyebrow" style="margin-top:6px">今日</div>${evList(ev.today)}<div class="eyebrow" style="margin-top:10px">明日</div>${evList(ev.tomorrow)}` : '<p class="note">予定を読み込めませんでした。</p>'}</div>
+      ${h.stayTeam && h.role !== 'admin' ? '' : homeSales(h)}${homeShift(h)}
+    </div>`;
+}
+function homeSales(h){
+  const s = h.sales, admin = h.role === 'admin';
+  const head = `<div class="card-h"><h2>接客部の付帯売上</h2><button class="lnk" data-go="sales">${admin ? 'ランキングを見る' : '自分の数字を見る'} →</button></div>`;
+  if (!s) return `<div class="card">${head}<p class="note">売上表を読み込めませんでした。</p></div>`;
+  return `<div class="card">${head}<div class="big" style="font-size:34px;margin-top:6px">${yen(s.total)}</div>
+    <div class="eyebrow">${h.month}/1〜${s.lastDay || h.today}　飲料 ${yen(s.drink)}・別注 ${yen(s.betsu)}${s.este ? '・エステ ' + yen(s.este) : ''}</div>
+    ${s.top && s.top.length ? `<p class="eyebrow" style="margin:14px 0 0">飲料 上位${s.top.length}名</p><div class="rk">${s.top.map((r, i) => `<div><b>${i + 1}位　${esc(r.name)}</b><span>${yen(r.sum)}</span></div>`).join('')}</div>` : ''}
+    ${s.me ? `<div class="rk"><div><b>あなたの飲料 ${yen(s.me.sum)}</b><span>${s.me.rank ? `${s.me.ranked}人中 ${s.me.rank}位` : 'まだ数字がありません'}</span></div></div>` : ''}</div>`;
+}
+function homeShift(h){
+  const sh = h.shift;
+  const head = `<div class="card-h"><h2>いま館内にいる人</h2><button class="lnk" data-go="members">メンバー →</button></div>`;
+  if (!sh) return `<div class="card">${head}<p class="note">シフト表を読み込めませんでした。</p></div>`;
+  if (sh.missing) return `<div class="card">${head}<p class="note">${sh.missing === 'file' ? '今月のシフト表が見つかりません。' : '今日のシフトのシートがまだありません。'}</p></div>`;
+  const r = shiftCounts(sh.people), now = new Date(), n = now.getHours() * 60 + now.getMinutes();
+  const per = (sh.people.find(p => p.periods.some(q => n >= q.s && n <= q.e)) || { periods: [] }).periods.find(q => n >= q.s && n <= q.e);
+  const pos = Object.keys(r.pos).sort((a, b) => r.pos[b] - r.pos[a]);
+  return `<div class="card">${head}<p class="nmeta" style="margin:4px 0 0">${tm(n)} 時点${per ? '・' + esc(per.p) + 'の時間帯' : ''}</p>
+    ${pos.length ? `<div class="hcnt">${pos.map(k => `<div><b>${r.pos[k]}名</b><span>${esc(k)}</span></div>`).join('')}</div>` : '<p class="note">いま出勤中の人はいません。</p>'}
+    ${stackBar(r.c)}</div>`;
+}
+/* ---------- 宿泊売上（予約チーム・管理者） ---------- */
+function stayCard(h){
+  const st = h.stay; if (!st) return '';
+  const admin = h.role === 'admin', oh = st.onhand, pl = st.plan, pv = st.prev;
+  const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
+  const leftDays = Math.max(1, st.days - st.today + 1);
+  const restPlan = Math.max(0, pl.rooms - oh.rooms), restPrev = Math.max(0, pv.rooms - oh.rooms);
+  const adr = oh.rooms ? oh.sales / oh.rooms : 0;
+  const occ = st.capacity ? oh.rooms / st.capacity : 0;
+  const ohForm = `<form class="form" id="stayoh" style="margin-top:12px"><div class="row" style="gap:10px;align-items:flex-end">
+      <label style="flex:1 1 140px">オンハンド 宿泊売上（円）<input name="ohSales" inputmode="numeric" value="${oh.sales || ''}" placeholder="例：8500000"></label>
+      <label style="flex:1 1 100px">オンハンド 室数<input name="ohRooms" inputmode="numeric" value="${oh.rooms || ''}" placeholder="例：310"></label>
+      <label style="flex:1 1 130px">何日時点<input type="date" name="asOf" value="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}"></label></div>
+    <p class="note" style="margin:0">宿泊売上は宿泊＋料理の合計。室数は予約状況表の確定した部屋数（仮予約は入れない）。</p>
+    <div class="row"><button class="btn" type="submit">保存する</button><button class="btn ghost" type="button" data-act="stayx">やめる</button></div></form>`;
+  const planForm = `<form class="form" id="stayplan" style="margin-top:12px"><p class="eyebrow" style="margin:0">${st.month}月の計画・前年・休館日</p><div class="row" style="gap:10px;align-items:flex-end">
+      <label style="flex:1 1 140px">計画 宿泊売上（円）<input name="planSales" inputmode="numeric" value="${pl.sales || ''}"></label>
+      <label style="flex:1 1 100px">計画 販売室数<input name="planRooms" inputmode="numeric" value="${pl.rooms || ''}"></label>
+      <label style="flex:1 1 140px">前年 宿泊売上（円）<input name="prevSales" inputmode="numeric" value="${pv.sales || ''}"></label>
+      <label style="flex:1 1 100px">前年 販売室数<input name="prevRooms" inputmode="numeric" value="${pv.rooms || ''}"></label>
+      <label style="flex:1 1 90px">休館日数<input name="closed" inputmode="numeric" value="${st.closed || ''}" placeholder="例：2"></label></div>
+    <div class="row"><button class="btn" type="submit">保存する</button><button class="btn ghost" type="button" data-act="stayx">やめる</button></div></form>`;
+  const btns = admin ? (H.editStay === 'oh' ? ohForm : H.editStay === 'plan' ? planForm
+    : `<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="stayoh">今日のオンハンドを入れる</button><button class="btn ghost" data-act="stayplan">計画・前年を入れる</button></div>`) : '';
+  const head = `<div class="card-h"><span class="eyebrow">${st.month}月の宿泊売上（オンハンド）</span><span class="scope">予約チーム・管理者</span></div>`;
+  if (!st.hasData || (!oh.rooms && !pl.rooms)) return `<div class="card goal">${head}<p class="note" style="margin:6px 0 0">${st.month}月の数字はまだ入っていません。${admin ? '' : '管理者が入力すると表示されます。'}</p>${btns}</div>`;
+  return `<div class="card goal">${head}
+    <div class="goalgrid"><div>
+      <div class="big">${man(oh.sales)}<small style="font-size:18px"> 万円</small></div>
+      <div class="eyebrow">計画 ${pl.sales ? man(pl.sales) + '万円（' + pct(oh.sales, pl.sales) + '）' : '未入力'} ／ 前年 ${pv.sales ? man(pv.sales) + '万円（' + pct(oh.sales, pv.sales) + '）' : '未入力'}</div>
+      ${pl.rooms ? `<div class="gbar" role="img" aria-label="計画の販売室数に対して${pct(oh.rooms, pl.rooms)}"><i style="width:${Math.min(1, oh.rooms / pl.rooms) * 100}%"></i>${pv.rooms ? `<b style="left:${Math.min(1, pv.rooms / pl.rooms) * 100}%"></b>` : ''}</div>
+      <div class="row" style="justify-content:space-between;font-size:12px"><span class="eyebrow">販売室数 ${oh.rooms}／計画 ${pl.rooms}室</span>${pv.rooms ? `<span style="color:var(--gold)">｜ 前年 ${pv.rooms}室</span>` : ''}</div>` : ''}
+    </div><div class="gstats">
+      <div class="stat"><b>${pl.rooms ? restPlan + '室' : '—'}</b><span>計画まで あと</span></div>
+      <div class="stat"><b>${pv.rooms ? restPrev + '室' : '—'}</b><span>前年まで あと</span></div>
+      <div class="stat"><b>${pl.rooms ? Math.ceil(restPlan / leftDays) + '室' : '—'}</b><span>1日あたり（残り${leftDays}日）</span></div>
+      <div class="stat"><b>${st.capacity ? (occ * 100).toFixed(1) + '%' : '—'}</b><span>オンハンド稼働率</span></div>
+    </div></div>
+    <div class="cheer">${pl.rooms ? (restPlan ? `計画まで あと${restPlan}室。${pl.sales > oh.sales ? '売上はあと' + man(pl.sales - oh.sales) + '万円です。' : ''}` : '計画の販売室数に届きました。ここからの上積みも大切に。') : '計画を入れると、残りの室数が出ます。'}</div>
+    <p class="note">平均室単価 ${adr ? yen(adr) : '—'}・販売可能 ${st.capacity}室（${st.rooms}室×${st.days - st.closed}日、休館日${st.closed}日）${oh.asOf ? `・${esc(String(oh.asOf).replace(/^\d{4}-0?(\d+)-0?(\d+)$/, '$1月$2日'))}時点` : ''}${oh.by ? `（入力：${esc(oh.by)}）` : ''}</p>
+    ${btns}</div>`;
+}
+async function loadHome(){
+  try { H.data = await call('home', {}, 'raw'); } catch (e) { H.data = { status: 'ERROR', message: (e && e.message) || String(e) }; }
+  if (S.tab === 'home') draw();
+}
+
+/* ---------- メンバー管理（管理者だけ） ---------- */
+const MG = { data: null, open: null, add: false, filter: '在籍', busy: false };
+function memAdmin(){
+  const d = MG.data;
+  if (!d) return `<div class="card state"><b>読み込み中…</b></div>`;
+  if (d.status !== 'OK') return errorCard(d.message || 'メンバーを読み込めませんでした。');
+  if (MG.add) return `<button class="back" data-act="mgback">← メンバー一覧</button>
+    <div class="card"><h2 style="margin-bottom:6px">入社の登録</h2><p class="note" style="margin:0 0 12px">LINE WORKS のアカウントを作ったあと、ここで名前を登録しておくと、本人が初めてポータルを開いたときに自動で結びつきます。名前は LINE WORKS の表示名と同じにしてください（空白はあってもなくても大丈夫です）。</p>
+    <form class="form" id="mgadd"><label>名前<input name="name" required maxlength="40" placeholder="例：石田 花子"></label>
+      <label>部署<select name="dept"><option value="">あとで決める</option>${d.depts.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+      <label>入社日<input type="date" name="joined"></label>
+      <div class="row"><button class="btn" type="submit">登録する</button><button class="btn ghost" type="button" data-act="mgback">やめる</button></div></form></div>`;
+  const m = MG.open != null && d.members.find(x => x.row === MG.open);
+  if (m) return `<button class="back" data-act="mgback">← メンバー一覧</button>
+    <div class="card"><div class="card-h"><h2 style="font-size:18px">${esc(m.name)}${m.me ? ' <span class="tag">自分</span>' : ''}</h2>${m.status === '退社' ? '<span class="tag must">退社</span>' : ''}</div>
+      <p class="nmeta" style="margin:0 0 12px">${m.linked ? `LINE WORKS と結びつき済み${m.last ? '・最終利用 ' + esc(m.last) : ''}` : 'まだ一度もポータルを開いていません'}</p>
+      <form class="form" id="mgsave">
+        <label>ふりがな（検索用）<input name="kana" value="${esc(m.kana || '')}" maxlength="40" placeholder="例：いしだ はなこ"></label>
+        <label>対応できる業務<span class="hint">「、」で区切って入れる（例：着物、利き酒師、英語対応、送迎）</span><input name="skills" value="${esc(m.skills || '')}" maxlength="200"></label>
+        <label>部署（異動のときはここを変える）<select name="dept"><option value="">未設定</option>${d.depts.map(x => `<option ${x === m.dept ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+        <fieldset class="perm"><legend>権限</legend>
+          <label class="chk"><input type="checkbox" name="admin" ${m.admin ? 'checked' : ''} ${m.me ? 'disabled' : ''}> 管理者（お知らせの投稿、数字の全員分、目標、予定の追加、メンバー管理）</label>
+          <label class="chk"><input type="checkbox" name="manager" ${m.manager ? 'checked' : ''}> 部課長以上（修繕の状態・完了予定日の変更、修繕の通知）</label></fieldset>
+        <label>売上表のシート（接客部の人だけ）${d.sheets.length ? `<select name="sheet"><option value="">なし</option>${d.sheets.concat(m.sheet && d.sheets.indexOf(m.sheet) < 0 ? [m.sheet] : []).map(x => `<option ${x === m.sheet ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : `<input name="sheet" value="${esc(m.sheet)}">`}</label>
+        <div class="row" style="gap:10px;align-items:flex-end"><label style="flex:1">入社日<input type="date" name="joined" value="${esc(m.joined)}"></label><label style="flex:1">退社日<input type="date" name="left" value="${esc(m.left)}"></label></div>
+        <label>在籍<select name="status" ${m.me ? 'disabled' : ''}><option ${m.status === '在籍' ? 'selected' : ''}>在籍</option><option ${m.status === '退社' ? 'selected' : ''}>退社</option></select></label>
+        <p class="note" style="margin:0">退社にすると、ポータルが開けなくなり、通知・既読の人数・承認者から外れます（記録は残ります）。権限も外れます。</p>
+        <div class="row"><button class="btn" type="submit">保存する</button></div></form></div>
+    ${m.log.length ? `<div class="card"><h2 style="margin-bottom:8px">変更の記録</h2><ol class="rlog">${m.log.slice().reverse().map(l => `<li><span class="nmeta">${esc(l[0])}・${esc(l[1])}</span><span>${esc(l[2])}</span></li>`).join('')}</ol></div>` : ''}
+    <p class="note">承認者タブ（部署責任者など）の名前は、異動に合わせて設定用スプレッドシートで直してください。</p>`;
+  const act = d.members.filter(x => x.status === '在籍'), gone = d.members.filter(x => x.status === '退社');
+  const list = MG.filter === '退社' ? gone : act;
+  const groups = d.depts.concat(['']).map(g => ({ g: g, ms: list.filter(x => (x.dept || '') === g) })).filter(x => x.ms.length);
+  return `<div class="row"><button class="btn" data-act="mgadd">＋ 入社の登録</button></div>
+    <div class="fchips"><button class="fchip" data-mgf="在籍" aria-pressed="${MG.filter === '在籍'}">在籍 ${act.length}</button><button class="fchip" data-mgf="退社" aria-pressed="${MG.filter === '退社'}">退社 ${gone.length}</button></div>
+    ${groups.length ? groups.map(x => `<div class="card"><h2 style="margin-bottom:4px">${esc(x.g || '部署 未設定')}</h2><div class="nlist">${x.ms.map(m => `<button class="nitem" data-mgopen="${m.row}"><span class="dot read"></span><span style="min-width:0">
+      <span class="ntitle">${esc(m.name)}${m.me ? ' <span class="tag">自分</span>' : ''}</span>
+      <span>${m.admin ? '<span class="tag must">管理者</span>' : ''}${m.manager ? '<span class="tag">部課長以上</span>' : ''}${m.sheet ? '<span class="tag">売上表あり</span>' : ''}${!m.linked ? '<span class="tag">未利用</span>' : ''}</span>
+      <span class="nmeta">${m.joined ? '入社 ' + esc(m.joined.replace(/-/g, '/')) : ''}${m.left ? '　退社 ' + esc(m.left.replace(/-/g, '/')) : ''}${m.last ? '　最終利用 ' + esc(m.last) : ''}</span></span></button>`).join('')}</div></div>`).join('')
+      : '<div class="card"><p class="note" style="margin:0">該当する人はいません。</p></div>'}`;
+}
+async function loadMg(){
+  try { MG.data = await call('memList', {}, 'raw'); } catch (e) { MG.data = { status: 'ERROR', message: (e && e.message) || String(e) }; }
+  if (S.tab === 'members') draw();
+}
+
+const ICON = {
+  notice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  apply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>',
+  repair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  members: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  wiki: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  sales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/></svg>',
+};
+function draw(){
+  const tb = document.getElementById('tabbar');
+  tb.hidden = false;
+  const u = unreadCount();
+  const nav = [['home', 'ホーム', ''], ['notice', 'お知らせ', u], ['apply', '申請・報告', appBadge()], ['repair', '修繕', ''], ['members', 'メンバー', ''],
+    ['cal', '予定', ''], ['wiki', 'Wiki', ''], ['sales', '数字', '']];
+  const me = (H.data && H.data.name) || (S.nb && S.nb.displayName) || '';
+  tb.innerHTML = `<div class="brand"><small>SEKITEI ISHIDA</small><b>石苔亭いしだ<br>社内ポータル</b></div>` +
+    nav.map(n => `<button data-tab="${n[0]}" class="${n[0] === 'sales' ? 'pc-only' : ''}" aria-current="${S.tab === n[0] ? 'page' : 'false'}">${ICON[n[0]]}${n[2] ? `<span class="badge">${n[2]}</span>` : ''}<span class="lbl">${n[1]}</span></button>`).join('') +
+    `<div class="who">${me ? `<b>${esc(me)}</b><span>${isAdmin() ? '管理者' : ''}</span>` : ''}</div>`;
+  if (S.tab === 'sales') { $app.innerHTML = salesView(S.sales); return; }
+  if (S.tab === 'home') { $app.innerHTML = homeView(); return; }
+  if (S.tab === 'members') { $app.innerHTML = membersView(); return; }
+  if (S.tab === 'wiki') { $app.innerHTML = W.open ? wikiDoc() : wikiView(); return; }
+  if (S.tab === 'cal') { $app.innerHTML = C.add ? calAdd() : calView(); return; }
+  if (S.tab === 'apply') { $app.innerHTML = A.form ? applyForm() : A.open ? applyDetail() : applyList(); return; }
+  if (S.tab === 'repair') {
+    const r = R.open && S.rp && S.rp.repairs && S.rp.repairs.find(x => x.id === R.open);
+    $app.innerHTML = R.add ? repairAdd() : r ? repairDetail(r) : repairList();
+    if (r) loadPhoto(r);
+    return;
+  }
+  if (S.compose) { $app.innerHTML = composeView(); return; }
+  const n = S.open && S.nb && S.nb.notices && S.nb.notices.find(x => x.id === S.open);
+  $app.innerHTML = n ? noticeDetail(n) : noticeList();
+}
+function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 2600); }
+
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('button'); if (!t) return;
+  if (t.dataset.tab || t.dataset.go) { S.tab = t.dataset.tab || t.dataset.go; S.open = null; S.compose = false; R.open = null; R.add = false; draw(); window.scrollTo(0, 0);
+    if (S.tab === 'apply' && !S.ap) call('apps').catch(e => { S.ap = { status: 'ERROR', message: (e && e.message) || String(e) }; draw(); });
+    if (S.tab === 'home') loadHome();
+    if (S.tab === 'members') { M.at = Date.now(); loadMembers(M.day, true); }
+    if (S.tab === 'wiki') { W.open = null; loadWiki(); }
+    if (S.tab === 'cal') { C.add = false; if (!C.ym) C.ym = ymOf(new Date()); loadCal(C.ym, true); }
+    if (S.tab === 'repair' && !S.rp) call('repairs').catch(e => { S.rp = { status: 'ERROR', message: (e && e.message) || String(e) }; draw(); });
+    return; }
+  if (t.dataset.atab) { A.tab = t.dataset.atab; draw(); return; }
+  if (t.dataset.mday) { M.day = t.dataset.mday; M.filter = 'all'; M.open = null; draw(); loadMembers(M.day, M.day === 'today'); return; }
+  if (t.dataset.cmove) { const [y, m] = C.ym.split('-').map(Number); C.ym = ymOf(new Date(y, m - 1 + +t.dataset.cmove, 1)); C.day = null; C.open = null; draw(); loadCal(C.ym); return; }
+  if (t.dataset.cday) { C.day = C.day === t.dataset.cday ? null : t.dataset.cday; C.open = null; draw(); return; }
+  if (t.dataset.copen) { C.open = C.open === t.dataset.copen ? null : t.dataset.copen; draw(); return; }
+  if (t.dataset.cdel) { if (C.busy) return; C.busy = true; t.disabled = true;
+    try { const j = await call('calDel', { id: t.dataset.cdel, ym: C.ym }, 'raw'); C.data[C.ym] = j; C.open = null; draw(); toast(j.message); } catch (e) { toast(e.message); t.disabled = false; }
+    C.busy = false; return; }
+  if (t.dataset.wcat) { W.cat = t.dataset.wcat; draw(); return; }
+  if (t.dataset.wopen) { openWiki(t.dataset.wopen); return; }
+  if (t.dataset.mmode) { M.mode = t.dataset.mmode; MG.open = null; MG.add = false; draw(); if (M.mode === 'admin') loadMg(); return; }
+  if (t.dataset.msf) { M.sf = t.dataset.msf; draw(); return; }
+  if (t.dataset.mskill) { M.skill = M.skill === t.dataset.mskill ? '' : t.dataset.mskill; draw(); return; }
+  if (t.dataset.mgf) { MG.filter = t.dataset.mgf; draw(); return; }
+  if (t.dataset.mgopen) { MG.open = +t.dataset.mgopen; draw(); window.scrollTo(0, 0); return; }
+  if (t.dataset.mf) { M.filter = t.dataset.mf; draw(); return; }
+  if (t.dataset.mopen) { M.open = M.open === t.dataset.mopen ? null : t.dataset.mopen; draw(); return; }
+  if (t.dataset.aform) { A.form = t.dataset.aform; A.edit = null; draw(); window.scrollTo(0, 0); return; }
+  if (t.dataset.aopen) { A.open = t.dataset.aopen; draw(); window.scrollTo(0, 0); call('appGet', { id: A.open }).catch(e => toast(e.message)); return; }
+  if (t.dataset.printed && S.tab === 'apply') { if (S.busy) return; S.busy = true; try { await call('appPrinted', { id: A.open, idx: +t.dataset.printed }); toast(S.ap.message); } catch (e) { toast(e.message); } S.busy = false; return; }
+  if (t.dataset.attx) { S.att.splice(+t.dataset.attx, 1); const b = document.getElementById('nattsel'); if (b) b.innerHTML = attSelView(); return; }
+  if (t.dataset.rf) { R.filter = t.dataset.rf; draw(); return; }
+  if (t.dataset.ropen) { R.open = t.dataset.ropen; draw(); window.scrollTo(0, 0); return; }
+  if (t.dataset.open) {
+    S.open = t.dataset.open; draw(); window.scrollTo(0, 0);
+    const n = S.nb.notices.find(x => x.id === S.open);
+    if (n && !n.read) {
+      n.read = true; n.readCount++; draw();
+      call('read', { id: n.id }, true).catch(() => {});
+    }
+    return;
+  }
+  const a = t.dataset.act;
+  if (a === 'reload') { location.reload(); return; }
+  if (a === 'back') { S.open = null; S.compose = false; S.att = []; draw(); return; }
+  if (a === 'aback') { if (A.form && A.edit) { A.form = null; A.edit = null; } else if (A.form) { A.form = null; A.tab = 'new'; } else A.open = null; draw(); return; }
+  if (a === 'aredo') { const d = S.ap.detail; A.edit = d; A.form = d.form; draw(); window.scrollTo(0, 0); return; }
+  if (a === 'aprint') { window.print(); return; }
+  if (a === 'stayoh' || a === 'stayplan') { H.editStay = a === 'stayoh' ? 'oh' : 'plan'; draw(); return; }
+  if (a === 'stayx') { H.editStay = ''; draw(); return; }
+  if (a === 'hgoal') { H.editGoal = true; draw(); return; }
+  if (a === 'hgoalx') { H.editGoal = false; draw(); return; }
+  if (a === 'hword') { H.editWord = true; draw(); return; }
+  if (a === 'hwordx') { H.editWord = false; draw(); return; }
+  if (a === 'mgback') { MG.open = null; MG.add = false; draw(); return; }
+  if (a === 'mgadd') { MG.add = true; draw(); window.scrollTo(0, 0); return; }
+  if (a === 'wback') { W.open = null; draw(); return; }
+  if (a === 'wclear') { W.q = ''; W.hits = null; draw(); return; }
+  if (a === 'caddopen') { C.add = true; draw(); window.scrollTo(0, 0); return; }
+  if (a === 'cback') { C.add = false; draw(); return; }
+  if (a === 'callall') { C.day = null; C.open = null; draw(); return; }
+  if (a === 'rback') { R.open = null; R.add = false; R.photo = null; draw(); return; }
+  if (a === 'radd') { R.add = true; R.photo = null; draw(); window.scrollTo(0, 0); return; }
+  if (a === 'compose') { S.compose = true; S.att = []; draw(); window.scrollTo(0, 0); return; }
+  if (a === 'delete') {
+    if (S.busy) return; S.busy = true; t.disabled = true; t.textContent = '消しています…';
+    try { const id = S.open; await call('delete', { id: id }); S.open = null; draw(); toast('お知らせを消しました'); }
+    catch (e) { toast((e && e.message) || '消せませんでした'); t.disabled = false; t.textContent = 'このお知らせを消す'; }
+    S.busy = false; return;
+  }
+});
+document.addEventListener('change', async ev => {
+  if (ev.target.id === 'mdept') { M.dept = ev.target.value; draw(); return; }
+  if (ev.target.id === 'kall') { document.getElementById('ktime').hidden = ev.target.checked; document.getElementById('kend').hidden = !ev.target.checked; return; }
+  if (ev.target.id === 'nfiles') {
+    const files = Array.from(ev.target.files || []); ev.target.value = '';
+    for (const f of files) {
+      if (S.att.length >= ATT_MAX) { toast('添付は' + ATT_MAX + 'つまでです'); break; }
+      try {
+        const isImg = /^image\/(jpeg|png|webp|gif|heic|heif)$/i.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
+        let data, mime = f.type || EXT_MIME[(f.name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream', name = f.name;
+        if (isImg && !/gif$/i.test(f.type)) { data = await shrink(f, 1600); mime = 'image/jpeg'; name = name.replace(/\.[^.]+$/, '') + '.jpg'; }
+        else { if (f.size > ATT_MB * 1024 * 1024) { toast(f.name + ' は' + ATT_MB + 'MBを超えているため添付できません'); continue; } data = await readAsDataURL(f); }
+        const b64 = String(data).split(',')[1] || '';
+        S.att.push({ name: name, mime: mime, data: b64, size: Math.round(b64.length * 3 / 4), kind: mime.indexOf('image/') === 0 ? 'img' : 'file' });
+      } catch (e) { toast(e.message); }
+    }
+    const b = document.getElementById('nattsel'); if (b) b.innerHTML = attSelView();
+    return;
+  }
+  if (ev.target.id !== 'rphoto' || !ev.target.files[0]) return;
+  try { R.photo = await shrink(ev.target.files[0]); document.getElementById('rprev').innerHTML = `<div class="rphoto"><img src="${R.photo}" alt="選んだ写真"></div>`; }
+  catch (e) { R.photo = null; toast(e.message); }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'mq') return;
+  M.q = ev.target.value; const box = document.getElementById('mlist'); if (box && M.renderList) box.innerHTML = M.renderList();
+});
+document.addEventListener('submit', async ev => {
+  const id = ev.target.id;
+  if (id === 'xform') {
+    ev.preventDefault(); if (S.busy) return;
+    const d = S.ap.detail, reason = String(new FormData(ev.target).get('reason') || '').trim();
+    const own = d.mine && (d.status === 'pending' || d.status === 'returned');
+    if (!own && !reason) { toast('取消の理由を入れてください'); return; }
+    if (!confirm(own ? 'この申請を取り下げます。よろしいですか？' : 'この申請を取り消します。よろしいですか？')) return;
+    S.busy = true;
+    try { await call('appCancel', { id: d.id, reason: reason }); toast(S.ap.message || '取り下げました'); } catch (e) { toast(e.message); }
+    S.busy = false; return;
+  }
+  if (id === 'mgadd' || id === 'mgsave') {
+    ev.preventDefault(); if (MG.busy) return; MG.busy = true;
+    const f = new FormData(ev.target), btn = ev.target.querySelector('[type=submit]'); btn.disabled = true;
+    const m = id === 'mgsave' && MG.data.members.find(x => x.row === MG.open);
+    if (m && f.get('status') === '退社' && m.status !== '退社' && !confirm(m.name + 'さんを退社にします。よろしいですか？')) { MG.busy = false; btn.disabled = false; return; }
+    const v = id === 'mgadd' ? { name: f.get('name'), dept: f.get('dept'), joined: f.get('joined') }
+      : { row: m.row, name: m.name, dept: f.get('dept'), admin: m.me ? true : !!f.get('admin'), manager: !!f.get('manager'), sheet: f.get('sheet') || '', kana: f.get('kana'), skills: f.get('skills'), joined: f.get('joined'), left: f.get('left'), status: m.me ? '在籍' : f.get('status') };
+    try { const j = await call(id === 'mgadd' ? 'memAdd' : 'memSave', v, 'raw'); MG.data = j; MG.add = false; draw(); window.scrollTo(0, 0); toast(j.message); }
+    catch (e) { toast(e.message); btn.disabled = false; }
+    MG.busy = false; return;
+  }
+  if (id === 'stayoh' || id === 'stayplan') {
+    ev.preventDefault(); if (H.busy) return; H.busy = true;
+    const f = new FormData(ev.target), btn = ev.target.querySelector('[type=submit]'); btn.disabled = true;
+    const v = { ym: H.data.stay.ym }; for (const [k, val] of f.entries()) v[k] = String(val);
+    try { const j = await call('staySave', v, 'raw'); H.data.stay = j; H.editStay = ''; draw(); toast(j.message); }
+    catch (e) { toast(e.message); btn.disabled = false; }
+    H.busy = false; return;
+  }
+  if (id === 'hgoal' || id === 'hword') {
+    ev.preventDefault(); if (H.busy) return; H.busy = true;
+    const f = new FormData(ev.target), btn = ev.target.querySelector('[type=submit]'); btn.disabled = true;
+    try { const j = await call(id === 'hgoal' ? 'homeGoal' : 'homeWord', id === 'hgoal' ? { amount: f.get('amount'), ym: H.data && H.data.ym } : { text: f.get('text') }, 'raw');
+      H.data = j; H.editGoal = false; H.editWord = false; draw(); toast(j.message); }
+    catch (e) { toast(e.message); btn.disabled = false; }
+    H.busy = false; return;
+  }
+  if (id === 'wsearch') {
+    ev.preventDefault(); const q = String(new FormData(ev.target).get('q') || '').trim();
+    if (!q) { W.q = ''; W.hits = null; draw(); return; }
+    if (W.busy) return; W.busy = true; W.q = q; W.cat = 'all'; const btn = ev.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '探しています…';
+    try { const j = await call('wikiSearch', { q: q }, 'raw'); W.hits = j.hits; } catch (e) { toast(e.message); }
+    W.busy = false; draw(); return;
+  }
+  if (id === 'kform') {
+    ev.preventDefault(); if (C.busy) return; C.busy = true;
+    const f = new FormData(ev.target), btn = ev.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '追加しています…';
+    const v = { title: f.get('title'), date: f.get('date'), all: !!f.get('all'), start: f.get('start'), end: f.get('end'), endDate: f.get('endDate'), loc: f.get('loc'), memo: f.get('memo') };
+    try { const j = await call('calAdd', v, 'raw'); C.ym = j.ym; C.data[j.ym] = j; C.add = false; C.day = v.date; C.open = null; draw(); window.scrollTo(0, 0); toast(j.message); }
+    catch (e) { toast(e.message); btn.disabled = false; btn.textContent = '追加する'; }
+    C.busy = false; return;
+  }
+  if (id === 'aform' || id === 'dform' || id === 'tform' || id === 'bform' || id === 'cform') {
+    ev.preventDefault(); if (S.busy) return;
+    const f = new FormData(ev.target), btn = ev.submitter || ev.target.querySelector('[type=submit]'), label = btn.textContent;
+    let action, v;
+    if (id === 'aform') {
+      const def = FORMS.find(x => x.k === A.form), o = {};
+      for (const fl of def.fields) {
+        const k = fl[0];
+        if (fl[2] === 'lines') { o.lines = [0, 1, 2, 3].map(i => [String(f.get('ln' + i) || '').trim(), Number(String(f.get('la' + i) || '').replace(/[^\d]/g, '')) || 0]).filter(l => l[0] || l[1]); continue; }
+        o[k] = String(f.get(k) || '').trim();
+        if (fl[4] && !o[k] && !(k === 'amount' && o.lines && o.lines.length)) { toast(fl[1] + 'を入れてください'); return; }
+      }
+      if (A.form === 'trip' && o.from && o.to && o.to < o.from) { toast('帰着日が出発日より前になっています'); return; }
+      if (A.form === 'leave' && o.from && o.to && o.to < o.from) { toast('終了日が開始日より前になっています'); return; }
+      const subject = A.form === 'trip' ? o.purpose : o.subject; delete o.subject;
+      v = { form: A.form, subject: subject, v: o, id: A.edit ? A.edit.id : undefined }; action = 'appSubmit';
+    } else if (id === 'dform') {
+      v = { id: A.open, decision: btn.dataset.dec, comment: String(f.get('comment') || '').trim() };
+      if (v.decision !== 'ok' && !v.comment) { toast('コメントを入れてください'); return; }
+      action = 'appDecide';
+    } else if (id === 'cform') {
+      v = { id: A.open, comment: String(f.get('comment') || '').trim() }; action = 'appConfirm';
+    } else if (id === 'tform') {
+      v = { id: A.open, report: String(f.get('report') || '').trim() }; if (!v.report) { toast('報告を入れてください'); return; } action = 'appReport';
+    } else { v = { id: A.open, buyDate: f.get('buyDate'), deliverDate: f.get('deliverDate'), buyWhy: f.get('buyWhy') }; action = 'appBuy'; }
+    S.busy = true; btn.disabled = true; btn.textContent = '送っています…';
+    try {
+      const wasNew = id === 'aform';
+      await call(action, v);
+      if (wasNew) { A.form = null; A.edit = null; A.open = S.ap.detail ? S.ap.detail.id : null; A.tab = 'mine'; if (!A.open) A.open = null; }
+      toast(S.ap.message || '送りました'); draw(); window.scrollTo(0, 0);
+    } catch (e) { toast((e && e.message) || '送れませんでした'); btn.disabled = false; btn.textContent = label; }
+    S.busy = false; return;
+  }
+  if (id === 'rform' || id === 'rsform' || id === 'rdform') {
+    ev.preventDefault(); if (S.busy) return;
+    const f = new FormData(ev.target), btn = ev.target.querySelector('[type=submit]'), label = btn.textContent;
+    let action, v;
+    if (id === 'rform') {
+      v = { found: f.get('found') ? f.get('found') + ':00+09:00' : '', place: f.get('place'), detail: String(f.get('detail') || '').trim(), what: String(f.get('what') || '').trim(), photo: R.photo };
+      if (!v.place) { toast('場所を選んでください'); return; }
+      if (!v.what) { toast('どんな状態かを書いてください'); return; }
+      action = 'repairAdd';
+    } else if (id === 'rsform') {
+      v = { id: R.open, st: f.get('st'), vendor: String(f.get('vendor') || '').trim(), memo: String(f.get('memo') || '').trim() };
+      if (v.st === '業者依頼中' && !v.vendor) { toast('依頼した業者名を入れてください'); return; }
+      action = 'repairStatus';
+    } else { v = { id: R.open, due: f.get('due') }; action = 'repairDue'; }
+    S.busy = true; btn.disabled = true; btn.textContent = '保存しています…';
+    try {
+      await call(action, v);
+      if (id === 'rform') { R.add = false; R.photo = null; R.open = null; window.scrollTo(0, 0); toast('登録しました'); }
+      else toast(id === 'rsform' ? '状態を保存しました' : '完了予定日を保存しました');
+      draw();
+    } catch (e) { toast((e && e.message) || '保存できませんでした'); btn.disabled = false; btn.textContent = label; }
+    S.busy = false; return;
+  }
+  if (id !== 'nform') return;
+  ev.preventDefault();
+  if (S.busy) return;
+  const f = new FormData(ev.target), btn = ev.target.querySelector('[type=submit]');
+  const v = { cat: f.get('cat'), title: String(f.get('title') || '').trim(), body: String(f.get('body') || '').trim(), must: !!f.get('must') };
+  if (!v.title) { toast('件名を入れてください'); return; }
+  S.busy = true; btn.disabled = true; btn.textContent = '投稿しています…';
+  try {
+    const lines = [];
+    for (let i = 0; i < S.att.length; i++) {
+      const a = S.att[i]; btn.textContent = '添付を送っています（' + (i + 1) + '/' + S.att.length + '）…';
+      const j = await call('attUpload', { name: a.name, mime: a.mime, data: a.data }, 'raw');
+      lines.push('[[添付:' + j.id + ':' + a.kind + ':' + a.name.replace(/[\]\n]/g, '') + ']]');
+    }
+    if (lines.length) v.body = (v.body ? v.body + '\n\n' : '') + lines.join('\n');
+    btn.textContent = '投稿しています…';
+    await call('post', v); S.compose = false; S.open = null; S.att = []; draw(); window.scrollTo(0, 0); toast('投稿しました');
+  }
+  catch (e) { toast((e && e.message) || '投稿できませんでした'); btn.disabled = false; btn.textContent = '投稿する'; }
+  S.busy = false;
+});
+
+/* ---------- サーバーとのやり取り ---------- */
+let TOKEN = '';
+/* quiet=true のときは画面を書き換えない（既読の記録など） */
+async function call(action, extra, quiet){
+  if (DEMO_MODE) return demoCall(action, extra || {});
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ token: TOKEN, action: action }, extra || {})) });
+  const j = await r.json();
+  if (j.status !== 'OK') throw new Error(j.message || 'エラーが起きました');
+  if (quiet === 'raw') return j;
+  if (action.indexOf('repair') === 0) { S.rp = j; draw(); return; }
+  if (action.indexOf('app') === 0) { S.ap = j; draw(); return; }
+  if (quiet) {
+    // 開いている画面はそのままにして、件数だけ新しくする
+    const keep = {}; (S.nb && S.nb.notices || []).forEach(n => { if (n.read) keep[n.id] = 1; });
+    j.notices.forEach(n => { if (keep[n.id]) n.read = true; });
+  }
+  S.nb = j; draw();
+}
+
+/* 見本データ（?demo=1 のとき）：名前も金額も架空です */
+const DEMO = {status:'OK',role:new URLSearchParams(location.search).get('role')==='admin'?'admin':'staff',displayName:'見本',fileName:'R8.売り上げ表10月（見本）',month:10,lastDay:3,updatedAt:'10月4日 22:30',ranked:9,
+  team:{drinkTotal:120000,betsuTotal:40000,esteTotal:16500,drinkDaily:[30000,40000,50000]},
+  me:{name:'見本 花子',sum:14000,bsum:22000,esum:16500,rank:5,gapToAbove:1500,share:14000/120000,daily:[0,8000,6000]},
+  ranking:[['見本A',24000,0],['見本B',18500,0],['見本C',16500,11000],['見本D',15500,0],['見本 花子',14000,22000],['見本E',12000,0],['見本F',9500,0],['見本G',7000,0],['見本H',3000,0],['見本I',0,7000]].map((r,i)=>({rank:r[1]?i+1:null,name:r[0],sum:r[1],bsum:r[2],esum:r[0]==='見本 花子'?16500:0}))};
+
+const DEMO_MODE = !!new URLSearchParams(location.search).get('demo');
+const DEMO_NB = { status: 'OK', role: DEMO.role, cats: ['全体', '業務', '人事', '行事', '和', 'フロント', '予約', '内務'], notices: [
+  { id: 'd3', date: '10月9日 9:00', by: '見本 支配人', cat: '人事', must: true, title: '冬季シフト希望の提出について（10/15締切）', body: '11月〜2月のシフト希望を、各部署のリーダー経由で10月15日までに提出してください。', read: false, readCount: 6, total: 10, unread: ['見本A', '見本B', '見本C', '見本D'] },
+  { id: 'd2', date: '10月7日 15:30', by: '見本 支配人', cat: '業務', must: false, title: '紅葉シーズンの貸切風呂ご案内手順', body: '10月10日より、貸切風呂のご予約はチェックイン時にフロントでお受けします。', read: true, readCount: 10, total: 10, unread: [] },
+] };
+DEMO_NB.notices.forEach(n => { n.readers = Array.from({ length: n.readCount }, (_, i) => ({ name: '見本' + (i + 1), at: '10月9日 10:0' + i })); });
+const DEMO_RP = { status: 'OK', canManage: DEMO.role === 'admin', places: ['客室', '大浴場・貸切風呂', 'ロビー・能舞台', '廊下・階段', '庭・外回り', '食事処', '厨房・洗い場', '事務所・バックヤード', '寮', 'その他'], repairs: [
+  { id: 'r2', by: '見本 花子', found: '10月8日 7:20', place: '庭・外回り', detail: '正面玄関前の飛び石', what: '飛び石が1枚ぐらついている。つまずきそうで危ない。', st: '未対応', vendor: '', due: '', done: '', overdue: false, hasPhoto: false, log: [['10/8 7:25', '見本 花子', '未対応で登録']] },
+  { id: 'r1', by: '見本 太郎', found: '10月6日 15:00', place: 'ロビー・能舞台', detail: '能舞台 下手側の照明', what: 'スポットライトが1灯つかない。', st: '対応中', vendor: '', due: '2026-10-07', done: '', overdue: true, hasPhoto: false, log: [['10/6 15:05', '見本 太郎', '未対応で登録'], ['10/6 16:00', '見本 支配人', '対応中に変更']] },
+] };
+const DEMO_MB = (() => { const P = (n, g, pat, ps) => ({ name: n, key: n.replace(/\s/g, ''), group: g, pat: pat, periods: ps.map(a => ({ p: a[0], s: a[1], e: a[2], pos: a[3] })) });
+  const full = [['朝', 420, 599, 'フロント'], ['C/out', 600, 719, 'フロント'], ['昼', 720, 869, '喫茶'], ['C/in', 870, 1079, 'フロント'], ['夜', 1080, 1289, 'フロント']];
+  return { status: 'OK', date: '10月17日', wd: '土', updatedAt: '10:05', plan: '見本 来館', counts: [{ label: 'IN', g: '14', n: '38' }], missing: '', me: '見本花子', people: [
+    P('見本 花子', '事務所フロント', 'R', [['C/out', 660, 719, '事務所'], ['昼', 720, 869, '事務所'], ['C/in', 870, 1079, '事務所'], ['夜', 1080, 1289, '事務所']]),
+    P('見本A', '事務所フロント', 'Q', full.slice(0, 4)), P('見本B', '事務所フロント', '休み', []), P('見本C', '事務所フロント', '希望休', []),
+    P('見本D', '和', 'A', [['朝', 420, 599, '和'], ['C/in', 870, 1079, '和'], ['夜', 1080, 1289, '和']]), P('見本E', '和', 'A', [['朝', 420, 599, '和'], ['C/in', 870, 1079, '和'], ['夜', 1080, 1289, '和']]),
+    P('見本F', '洗い場パート', '夕', [['夜', 1080, 1259, '洗い場']]), P('見本G', '洗い場パート', '休み', []), P('見本H', '事務所フロント', '研修', [])],
+    roster: [{ key: '見本花子', name: '見本 花子', dept: 'フロント・予約', kana: 'みほん はなこ', skills: ['英語対応', '送迎'] }, { key: '見本D', name: '見本D', dept: '接客部（和）', kana: '', skills: ['着物', '利き酒師'] },
+      { key: '見本E', name: '見本E', dept: '接客部（和）', kana: '', skills: ['着物'] }, { key: '見本板場', name: '見本 板場', dept: '板場', kana: '', skills: ['発注'] }] }; })();
+const DEMO_CAL = { status: 'OK', role: DEMO.role, today: '2026-10-17', holidays: [{ d: '2026-10-12', t: 'スポーツの日' }], events: [
+  { id: 'c1', title: '増売会議', all: true, sd: '2026-10-17', ed: '2026-10-17', st: '', et: '', loc: '', desc: '', by: '' },
+  { id: 'c2', title: '見本 来館', all: true, sd: '2026-10-17', ed: '2026-10-18', st: '', et: '', loc: '', desc: '', by: '' },
+  { id: 'c3', title: '見本の勉強会', all: false, sd: '2026-10-20', ed: '2026-10-20', st: '19:00', et: '20:00', loc: '', desc: 'オンライン参加はこちら https://example.com/meet', by: '' },
+  { id: 'c4', title: '本部会議', all: true, sd: '2026-10-23', ed: '2026-10-23', st: '', et: '', loc: '', desc: '', by: '' },
+  { id: 'c5', title: '避難訓練', all: false, sd: '2026-10-26', ed: '2026-10-26', st: '9:00', et: '10:00', loc: 'ロビー', desc: '全員参加です。', by: '見本 支配人' }] };
+const DEMO_WIKI = { status: 'OK', role: DEMO.role, cats: ['共通', 'フロント・予約', '接客'], folderUrl: DEMO.role === 'admin' ? '#' : '', docs: [
+  { id: 'w1', title: 'ポータルの使い方', cat: '共通', upd: '10月17日', t: 3, isNew: true },
+  { id: 'w2', title: 'チェックインの流れ', cat: 'フロント・予約', upd: '10月2日', t: 2, isNew: false },
+  { id: 'w3', title: 'お茶出しの手順', cat: '接客', upd: '9月20日', t: 1, isNew: false }] };
+const DEMO_HOME = { status: 'OK', role: DEMO.role, name: DEMO.role === 'admin' ? '見本 支配人' : '見本 花子', canWord: DEMO.role === 'admin', ym: '2026-10', month: 10, days: 31, today: 17, date: '10月17日（土）', message: '',
+  goal: { amount: 2500000, actual: 1180000, lastDay: 16, updatedAt: '10月17日 9:00', parts: { drink: 820000, betsu: 290000, este: 70000 } },
+  word: { text: '紅葉の見頃が近づいてきました。お客様に「今がいちばん」の景色を、一言添えてお伝えしましょう。', by: '見本 支配人', at: '10月17日 8:30' },
+  sales: { total: 1180000, drink: 820000, betsu: 290000, este: 70000, lastDay: 16, top: DEMO.role === 'admin' ? [{ name: '見本A', sum: 123915 }, { name: '見本B', sum: 98713 }, { name: '見本C', sum: 86845 }] : null, me: DEMO.role === 'admin' ? null : { sum: 64000, rank: 5, ranked: 9 } },
+  shift: null, stayTeam: true,
+  stay: { ym: '2026-10', month: 10, days: 31, today: 17, rooms: 17, plan: { sales: 21000000, rooms: 420 }, prev: { sales: 19500000, rooms: 398 }, closed: 2, capacity: 493, onhand: { sales: 17200000, rooms: 352, asOf: '2026-10-17', by: '見本 支配人', at: '10/17 9:00' }, hasData: true },
+  events: { today: [{ title: '増売会議', time: '終日' }, { title: '見本 来館', time: '終日' }], tomorrow: [{ title: '見本 来館', time: '終日' }] } };
+const DEMO_MG = { status: 'OK', depts: ['フロント・予約', '接客部（和）', '板場', '営業推進部', '経理', '総務', '執行部'], sheets: ['見本A', '見本B'], message: '', members: [
+  { row: 2, name: '見本 支配人', linked: true, sheet: '', admin: true, manager: true, dept: '執行部', status: '在籍', joined: '2012-12-01', left: '', last: '10月18日', log: [], me: true },
+  { row: 3, name: '見本 花子', linked: true, sheet: '見本A', admin: false, manager: false, dept: '接客部（和）', status: '在籍', joined: '2024-04-01', left: '', last: '10月17日', log: [['10/1 9:00', '見本 支配人', '部署 フロント・予約→接客部（和）']], me: false },
+  { row: 4, name: '見本 新人', linked: false, sheet: '', admin: false, manager: false, dept: '', status: '在籍', joined: '2026-11-01', left: '', last: '', log: [], me: false },
+  { row: 5, name: '見本 OB', linked: true, sheet: '', admin: false, manager: false, dept: '板場', status: '退社', joined: '2020-04-01', left: '2026-03-31', last: '3月30日', log: [], me: false }] };
+function demoCall(action, x){
+  if (action === 'attUpload') return { status: 'OK', id: 'demo' + Date.now() };
+  if (action.indexOf('mem') === 0 && action !== 'members') {
+    if (action === 'memAdd') DEMO_MG.members.push({ row: DEMO_MG.members.length + 2, name: x.name, linked: false, sheet: '', admin: false, manager: false, dept: x.dept, status: '在籍', joined: x.joined, left: '', last: '', log: [['たった今', '見本', '入社の登録']], me: false });
+    if (action === 'memSave') { const m = DEMO_MG.members.find(y => y.row === x.row); Object.assign(m, { dept: x.dept, admin: x.admin, manager: x.manager, sheet: x.sheet, joined: x.joined, left: x.left, status: x.status }); m.log.push(['たった今', '見本', '変更']); }
+    return Object.assign(JSON.parse(JSON.stringify(DEMO_MG)), { message: action === 'memList' ? '' : '保存しました（見本）' });
+  }
+  if (action === 'staySave') { const st = DEMO_HOME.stay; if (x.ohRooms) { st.onhand.rooms = +x.ohRooms; st.onhand.sales = +x.ohSales; } if (x.planRooms) { st.plan = { sales: +x.planSales, rooms: +x.planRooms }; st.prev = { sales: +x.prevSales, rooms: +x.prevRooms }; st.closed = +x.closed; st.capacity = 17 * (31 - st.closed); } return Object.assign({ status: 'OK', message: '宿泊売上を保存しました。' }, JSON.parse(JSON.stringify(st))); }
+  if (action.indexOf('home') === 0) {
+    DEMO_HOME.shift = { missing: '', people: DEMO_MB.people };
+    if (action === 'homeGoal') { DEMO_HOME.goal.amount = Number(String(x.amount).replace(/[^\d]/g, '')); DEMO_HOME.message = '目標を保存しました。'; }
+    if (action === 'homeWord') { DEMO_HOME.word = { text: x.text, by: DEMO_HOME.name, at: 'たった今' }; DEMO_HOME.message = 'ひとことを載せました。'; }
+    return JSON.parse(JSON.stringify(DEMO_HOME));
+  }
+  if (action === 'wiki') return DEMO_WIKI;
+  if (action === 'wikiSearch') return { status: 'OK', hits: x.q.indexOf('茶') >= 0 ? ['w3'] : [] };
+  if (action === 'wikiGet') return { status: 'OK', doc: DEMO_WIKI.docs.find(d => d.id === x.id), editUrl: DEMO.role === 'admin' ? '#' : '',
+    html: '<h2>見出しの見本</h2><p>本文の見本です。<b>太字</b>や<a href="https://example.com" target="_blank" rel="noopener">リンク</a>も出ます。</p><ol><li style="margin-left:0em">1つめの手順</li><li style="margin-left:0em">2つめの手順</li></ol><div class="wtbl"><table><tr><th>項目</th><th>内容</th></tr><tr><td>時間</td><td>15:00〜</td></tr></table></div>' };
+  if (action.indexOf('cal') === 0) {
+    if (action === 'calAdd') DEMO_CAL.events.push({ id: 'c' + Date.now(), title: x.title, all: x.all, sd: x.date, ed: x.all && x.endDate > x.date ? x.endDate : x.date, st: x.all ? '' : x.start, et: x.all ? '' : x.end, loc: x.loc, desc: x.memo, by: '見本' });
+    if (action === 'calDel') DEMO_CAL.events = DEMO_CAL.events.filter(e => e.id !== x.id);
+    const [y, m] = (action === 'calAdd' ? x.date.slice(0, 7).replace(/-0?/, '-') : x.ym).split('-').map(Number);
+    return Object.assign({}, DEMO_CAL, { ym: y + '-' + m, y: y, m: m, events: m === 10 ? DEMO_CAL.events.slice() : [], holidays: m === 10 ? DEMO_CAL.holidays : [], message: action === 'calAdd' ? '予定を追加しました。' : action === 'calDel' ? '予定を削除しました。' : '' });
+  }
+  if (action === 'members') return Object.assign({}, DEMO_MB, x.day === 'tomorrow' ? { date: '10月18日', wd: '日', plan: '', counts: [], people: DEMO_MB.people.slice().reverse() } : {});
+  if (action.indexOf('repair') === 0) {
+    const r = DEMO_RP.repairs.find(y => y.id === x.id);
+    if (action === 'repairPhoto') return { status: 'OK', photo: null };
+    if (action === 'repairAdd') DEMO_RP.repairs.unshift({ id: 'r' + Date.now(), by: '見本', found: 'たった今', place: x.place, detail: x.detail, what: x.what, st: '未対応', vendor: '', due: '', done: '', overdue: false, hasPhoto: !!x.photo, log: [['たった今', '見本', '未対応で登録']] });
+    if (x.photo && action === 'repairAdd') R.photos[DEMO_RP.repairs[0].id] = x.photo;
+    if (action === 'repairStatus' && r) { r.st = x.st; if (x.vendor) r.vendor = x.vendor; r.done = x.st === '完了' ? '今日' : ''; r.overdue = r.overdue && x.st !== '完了'; r.log.push(['たった今', '見本', x.st + 'に変更' + (x.memo ? '：' + x.memo : '')]); }
+    if (action === 'repairDue' && r) { r.due = x.due; r.overdue = false; r.log.push(['たった今', '見本', '完了予定日を設定']); }
+    S.rp = DEMO_RP; draw(); return;
+  }
+  if (action === 'post') DEMO_NB.notices.unshift({ id: 'd' + Date.now(), date: 'たった今', by: '見本', cat: x.cat, must: x.must, title: x.title, body: x.body, read: true, readCount: 1, total: 10, readers: [{ name: '見本', at: 'たった今' }], unread: ['見本A', '見本B', '見本C', '見本D', '見本E', '見本F', '見本G', '見本H', '見本I'] });
+  if (action === 'delete') DEMO_NB.notices = DEMO_NB.notices.filter(n => n.id !== x.id);
+  S.nb = DEMO_NB; draw();
+}
+
+async function start(){
+  if (DEMO_MODE) {
+    if (DEMO.role !== 'admin') { delete DEMO.ranking; DEMO_NB.notices.forEach(n => { delete n.readers; delete n.unread; }); }
+    else delete DEMO.me;
+    S.sales = DEMO; S.nb = DEMO_NB; S.rp = DEMO_RP; draw(); loadHome(); return;
+  }
+  try {
+    await woff.init({ woffId: WOFF_ID });
+    if (!woff.isLoggedIn()) { woff.login(); return; }   // LINE WORKS アプリの外で開いたとき
+    TOKEN = woff.getAccessToken();
+    draw();
+    loadHome();
+    // お知らせと数字を同時に読み込む
+    const pSales = fetch(API_URL + '?token=' + encodeURIComponent(TOKEN)).then(r => r.json())
+      .catch(e => ({ status: 'ERROR', message: (e && e.message) || String(e) }));
+    call('apps').catch(e => { S.ap = { status: 'ERROR', message: (e && e.message) || String(e) }; });
+    const pNb = call('notices').catch(e => { S.nb = { status: 'ERROR', message: (e && e.message) || String(e) }; });
+    S.sales = await pSales; draw();
+    await pNb; draw();
+  } catch (e) {
+    showError((e && e.message) || String(e));
+  }
+}
+start();
+</script>
+</body>
+</html>
+
 <script>
   const WOFF_ID = 'MdmezjQj_zPkFWWfJzo3kQ';
   const API_URL = 'https://script.google.com/macros/s/AKfycbw8bnT8RxeqLDa7O65YOGtFmbbEBnwZS3VZ7i61FzH6V9NSCFGABl4FIK3qtJBFPiIK/exec';
